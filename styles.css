@@ -92,14 +92,16 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 
 /* Section */
+main h1,main h2,.sheet h3{font-weight:600}
+.card h3,.card .body b,.ticket h3,.sheet .opt b{font-weight:400}
 .section-h{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 10px}
-.section-h h2{font-size:22px;margin:0}
+.section-h h2{font-size:23px;margin:0}
 .section-h a{color:var(--accent);font-size:13px;text-decoration:none;font-weight:600}
 
-/* Venue card */
-.card{
-  background:linear-gradient(145deg,rgba(105,166,221,.19),rgba(75,122,167,.11));
-  border:1px solid var(--line);border-radius:var(--radius);
+/* Cards and passes */
+.card,.ticket{
+  background:linear-gradient(115deg,rgba(144,174,201,.18),rgba(109,153,192,.13));
+  border:1px solid rgba(175,197,218,.45);border-radius:9px;
   overflow:hidden;margin-bottom:14px;
 }
 .card .cover{height:124px;position:relative;display:flex;align-items:flex-end;padding:12px}
@@ -114,7 +116,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .row{display:flex;gap:10px}
 .btn{
-  flex:1;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;
+  flex:1;border:none;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;font-weight:600;
   cursor:pointer;color:#fff;background:linear-gradient(135deg,#0964b6,var(--accent-2));
 }
 .btn.secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
@@ -122,9 +124,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Passes */
 .ticket{
-  background:linear-gradient(135deg,#17344f,#0f2338);
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;margin-bottom:14px;position:relative;
+  padding:18px;position:relative;
 }
 .ticket .status{position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;
   padding:4px 10px;border-radius:999px}
@@ -205,14 +205,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 .newark-ad{display:block;width:calc(100% - 16px);height:auto;margin:0 8px;border-radius:8px}
 .newark-directory .section-h{margin:16px 0 14px}
-.newark-directory .section-h h2{font-size:23px;font-weight:600}
 .directory-card{
   --thumbnail:clamp(62px,24vw,104px);
   width:100%;display:grid;align-items:center;gap:clamp(12px,4vw,20px);
-  padding:11px 12px;margin-bottom:8px;border-radius:9px;
+  padding:11px 12px;margin-bottom:8px;
   color:var(--text);text-align:left;
-  background:linear-gradient(115deg,rgba(144,174,201,.18),rgba(109,153,192,.13));
-  border-color:rgba(175,197,218,.45);
 }
 .venue-card{grid-template-columns:var(--thumbnail) minmax(0,1fr);font:inherit;cursor:pointer}
 .event-card{grid-template-columns:minmax(0,1fr) var(--thumbnail);padding-block:12px}

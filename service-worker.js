@@ -1,5 +1,5 @@
 // LeapLine service worker — offline shell cache
-const CACHE = 'leapline-v11';
+const CACHE = 'leapline-v12';
 const ASSETS = [
   './',
   './index.html',
