@@ -56,6 +56,7 @@ function Venues(){
         <summary><h1>Newark, DE</h1></summary>
         <p>Newark, DE is the only available city.</p>
       </details>
+      <button type="button" class="city-location" data-city-toggle aria-label="Show current city">➤</button>
     </header>
     <img class="newark-ad" src="images/sun-cruiser-ad.webp" width="1058" height="145" alt="Sun Cruiser ad: 25% off merchandise with code GAMEDAYSC">
     <section class="newark-directory" aria-labelledby="events-heading">
@@ -123,34 +124,71 @@ const REWARDS = [
 
 function Points(){
   return `
-    <div class="hero" style="text-align:center">
-      <p style="margin-bottom:6px">Your demo balance</p>
-      <h1 style="font-size:46px">${store.points}<span style="font-size:18px;color:var(--muted)"> pts</span></h1>
-      <span class="pill">Earn at every venue</span>
+    <div class="points-switch" aria-label="Points information">
+      <button type="button" data-points-view="overview" aria-pressed="true">Points</button>
+      <button type="button" data-points-view="faq" aria-pressed="false">FAQ</button>
     </div>
-    <div class="artwork rewards-art" aria-hidden="true">✧　✦　✧</div>
-    <div class="section-h"><h2>Earn points</h2></div>
-    ${EARN.map(e => `
-      <div class="card"><div class="body" style="display:flex;align-items:center;gap:12px">
-        <div class="avatar">${e.icon}</div>
-        <div style="flex:1"><b>${e.label}</b><div class="where">${e.sub}</div></div>
-        <button class="btn" style="flex:0 0 auto;padding:10px 14px" data-earn="${e.id}:${e.pts}">+${e.pts}</button>
-      </div></div>`).join('')}
-    <div class="section-h"><h2>Redeem</h2></div>
-    ${REWARDS.map(r => `
-      <div class="card"><div class="body" style="display:flex;align-items:center;gap:12px">
-        <div style="flex:1"><b>${r.label}</b><div class="where">${r.sub}</div></div>
-        <button class="btn ${store.points < r.cost ? 'secondary':''}" style="flex:0 0 auto;padding:10px 14px"
-          data-redeem="${r.id}:${r.cost}" ${store.points < r.cost ? 'disabled':''}>${r.cost} pts</button>
-      </div></div>`).join('')}`;
+    <div data-points-panel="overview">
+      <div class="points-balance">
+        <span class="points-coin" aria-hidden="true">✦</span>
+        <div><h1>${store.points.toLocaleString()}</h1><p>Demo points</p></div>
+      </div>
+      <section class="points-feature">
+        <span class="media-placeholder">Video preview</span>
+        <h2>Explore how to earn demo points</h2>
+      </section>
+      <a class="btn points-action" href="#earn-points">See ways to earn <span aria-hidden="true">↓</span></a>
+      <div class="section-h"><h2 id="earn-points">Earn more points</h2></div>
+      <div class="points-offers">
+        ${EARN.map(offer => `
+          <article class="card points-offer">
+            <div class="offer-art" aria-hidden="true">${offer.icon}</div>
+            <div class="body">
+              <h3>${offer.label}</h3><p>${offer.sub}</p>
+              <button type="button" class="btn" data-earn="${offer.id}:${offer.pts}">+${offer.pts} demo points</button>
+            </div>
+          </article>`).join('')}
+      </div>
+      <div class="section-h"><h2>Redeem</h2></div>
+      ${REWARDS.map(reward => `
+        <div class="card"><div class="body reward-row">
+          <div><h3>${reward.label}</h3><div class="where">${reward.sub}</div></div>
+          <button type="button" class="btn secondary" data-redeem="${reward.id}:${reward.cost}"
+            ${store.points < reward.cost ? 'disabled' : ''}>${reward.cost} pts</button>
+        </div></div>`).join('')}
+    </div>
+    <section class="card points-faq" data-points-panel="faq" hidden>
+      <h1>Points FAQ</h1>
+      <details><summary>How do I earn points?</summary><p>Use the earn buttons to try out the demo balance.</p></details>
+      <details><summary>Where can I use points?</summary><p>Demo rewards can be explored on the Points screen.</p></details>
+    </section>`;
+}
+
+function FeaturedDrop(){
+  const release = new Date('2026-12-09T14:00:00-05:00');
+  const days = Math.ceil((release.getTime() - Date.now()) / 86400000);
+  const countdown = days > 0 ? `In ${days} ${days === 1 ? 'day' : 'days'}` : 'Release date reached';
+  return `
+    <article class="card featured-drop">
+      <div class="featured-poster">
+        <img src="images/hot-dog-hop.webp" width="360" height="360" alt="">
+        <span>${countdown}</span>
+      </div>
+      <div class="body">
+        <h2>Newark, DE: Hot Dog Hop Presented by Smirnoff Ice</h2>
+        <p>University of Delaware Hot Dog Hop · Sat, Feb 27, 2027</p>
+        <p>Tickets drop <time datetime="2026-12-09T14:00:00-05:00">Wed, Dec 9 at 2:00 PM EST</time></p>
+      </div>
+    </article>`;
 }
 
 // ---------------- Drops ----------------
 function Drops(){
   const claimed = store.claimed;
   if (!DROPS.length) return `<div class="empty"><div class="big">▦</div><p>No drops right now.</p></div>`;
-  return `<header class="page-heading"><h1>Drops</h1></header>
-    <p style="color:var(--muted);font-size:13px;margin:0 2px 8px">Limited releases — gone when the timer hits zero.</p>
+  return `<header class="drops-heading"><h1>Drops</h1><span>in Newark</span></header>
+    ${FeaturedDrop()}
+    <div class="section-h"><h2>Demo offers</h2></div>
     ${DROPS.map(d => {
       const got = claimed.includes(d.id);
       return `
@@ -172,30 +210,63 @@ function Drops(){
 // ---------------- Account ----------------
 function Account(){
   const rows = [
-    ["Payment methods","Add a card to check out faster"],
-    ["Notifications","Drops, friends, and venue alerts"],
-    ["Age verification","Required for 21+ venues"],
-    ["Help & support","FAQs and contact"],
-    ["Privacy & terms",""],
+    ['▤','LeapLine Credit','$0.00 demo credit'],
+    ['▱','Payment Methods','Sample settings'],
+    ['▣','Order History',`${store.passes.length} demo passes`],
+    ['◇','Notifications','Demo alerts'],
+    ['✓','Age verification','Required for 21+ venues'],
+    ['?','Help & support','Demo account information'],
+    ['§','Privacy & terms','']
   ];
   return `
-    <header class="page-heading"><h1>Account</h1></header>
-    <div class="card"><div class="body" style="display:flex;align-items:center;gap:14px">
-      <div class="avatar" style="width:54px;height:54px;font-size:20px">YOU</div>
-      <div><b style="font-size:17px">Demo profile</b><div class="where">${store.points} points · ${store.passes.length} passes</div></div>
-    </div></div>
-    <div class="card"><div class="body" style="padding:0">
-    ${rows.map(([t,s]) => `
-      <div class="friend" style="cursor:pointer">
-        <div><b>${t}</b>${s ? `<div class="where">${s}</div>`:''}</div>
-        <span style="margin-left:auto;color:var(--muted)">›</span>
-      </div>`).join('')}
-    </div></div>
-    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:18px">LeapLine · prototype build</p>`;
+    <header class="page-heading account-heading"><h1>Account</h1></header>
+    <article class="card account-profile">
+      <div class="avatar" aria-hidden="true">YOU</div>
+      <div><h2>Demo profile</h2><p>${store.points.toLocaleString()} points · ${store.passes.length} passes</p></div>
+    </article>
+    <article class="card account-status">
+      <span class="account-status-label">Sample status</span>
+      <h2>Student status</h2><p>Student verification preview</p>
+    </article>
+    <section class="account-promo">
+      <h2>Explore Newark nightlife</h2><p>Find events and venues near the University of Delaware.</p>
+      <button type="button" class="btn" data-route-link="venues">Browse venues</button>
+    </section>
+    <button type="button" class="card account-share" data-share>Share LeapLine with friends <span aria-hidden="true">↑</span></button>
+    <ul class="account-rows">
+      ${rows.map(([icon,label,detail]) => `<li><span aria-hidden="true">${icon}</span><div>${label}${detail ? `<small>${detail}</small>` : ''}</div></li>`).join('')}
+    </ul>
+    <p class="account-footer">LeapLine · prototype build</p>`;
+}
+
+function wireOverview(){
+  screen.querySelectorAll('[data-points-view]').forEach(button =>
+    button.addEventListener('click', () => {
+      const panel = button.dataset.pointsView;
+      screen.querySelectorAll('[data-points-view]').forEach(option =>
+        option.setAttribute('aria-pressed', String(option === button)));
+      screen.querySelectorAll('[data-points-panel]').forEach(section =>
+        section.hidden = section.dataset.pointsPanel !== panel);
+    }));
+  screen.querySelector('[data-city-toggle]')?.addEventListener('click', () =>
+    screen.querySelector('.city-picker summary').click());
+  screen.querySelector('[data-share]')?.addEventListener('click', async () => {
+    const url = new URL(location.pathname, location.origin).href;
+    try {
+      if (navigator.share) await navigator.share({title:'LeapLine',url});
+      else {
+        await navigator.clipboard.writeText(url);
+        toast('Link copied');
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') toast('Could not share the link');
+    }
+  });
 }
 
 // ---------------- Interactions ----------------
 function wire(){
+  wireOverview();
   screen.querySelectorAll('[data-route-link]').forEach(button =>
     button.addEventListener('click', () => setRoute(button.dataset.routeLink)));
   screen.querySelectorAll('[data-more]').forEach(b =>
