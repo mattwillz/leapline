@@ -35,7 +35,7 @@ main{flex:1;padding:calc(var(--safe-top) + 8px) 16px calc(96px + var(--safe-bott
 /* Tab bar */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:20;
-  display:flex;justify-content:space-around;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
   padding:6px 0 calc(var(--safe-bottom) + 5px);
   background:rgba(10,28,47,.94);backdrop-filter:blur(14px);
   border-top:1px solid rgba(175,197,218,.18);
@@ -43,7 +43,7 @@ main{flex:1;padding:calc(var(--safe-top) + 8px) 16px calc(96px + var(--safe-bott
 .tab{
   background:none;border:none;color:#95a4b4;
   display:flex;flex-direction:column;align-items:center;gap:4px;
-  font-family:inherit;font-size:11px;font-weight:400;cursor:pointer;padding:2px 8px;flex:1;
+  font-family:inherit;font-size:12px;font-weight:400;line-height:16px;cursor:pointer;padding:2px 0;
 }
 .tab-lbl{letter-spacing:normal}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -51,7 +51,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   position:relative;width:38px;height:34px;border-radius:999px;
   display:grid;place-items:center;transition:background .18s ease,transform .18s ease;
 }
-.ico-wrap svg{width:25px;height:25px;display:block}
+.ico-wrap svg{width:24px;height:24px;display:block}
 .tab.active{color:#fff}
 .tab.active .ico-wrap svg > :first-child,
 .tab.active[data-route="account"] .ico-wrap svg > path{fill:currentColor}
@@ -59,13 +59,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .tab.active[data-route="passes"] .ico-wrap svg > path:nth-child(2){stroke:#0a1c2f}
 .tab[data-route="points"] .ico-wrap{
   display:flex;justify-content:center;align-items:center;gap:5px;
-  min-width:52px;width:auto;padding:0 6px;border:1px solid #34485c;
+  min-width:50px;width:auto;padding:0 6px;
 }
 .tab[data-route="points"] .ico-wrap svg{
   width:19px;height:19px;padding:4px;border-radius:50%;background:#075196;
 }
-.tab[data-route="points"].active .ico-wrap{border-color:#7cbcff}
-.pts-badge{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.tab[data-route="points"] .ico-wrap::before{
+  content:"";position:absolute;inset:4px 0;border:1px solid #34485c;border-radius:inherit;
+  pointer-events:none;
+}
+.tab[data-route="points"].active .ico-wrap::before{border-color:#7cbcff}
+.pts-badge{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
 
 /* Hero */
 .hero{
