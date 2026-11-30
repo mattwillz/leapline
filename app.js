@@ -80,7 +80,7 @@ function venueCard(venue){
   const name = venue.directoryName || venue.name;
   return `
     <button class="card directory-card venue-card" data-more="${venue.id}" aria-label="View ${name}">
-      <span class="artwork directory-art" style="background:${venue.gradient}" aria-hidden="true">${venue.artworkLabel}</span>
+      <img class="directory-art venue-photo" src="images/${venue.id}.webp" alt="">
       <span><strong>${name}</strong><small>${venue.area}</small></span>
     </button>`;
 }
