@@ -249,7 +249,6 @@ main h1,main h2,.sheet h3{font-weight:600}
   position:sticky;top:var(--safe-top);z-index:10;
   display:flex;justify-content:center;gap:32px;margin-inline:-16px;
   border-bottom:1px solid rgba(175,197,218,.24);
-  background:rgba(15,41,68,.78);backdrop-filter:blur(18px);
 }
 .points-switch button{
   padding:10px 0 8px;color:var(--muted);font:inherit;text-transform:uppercase;
@@ -317,7 +316,6 @@ main h1,main h2,.sheet h3{font-weight:600}
 .tab[data-route="drops"] .nav-ll{fill:none;stroke:currentColor;stroke-width:18;stroke-linejoin:round}
 .tab[data-route="drops"].active .nav-ll{fill:currentColor;stroke:none}
 
-.points-switch::before{content:"";position:absolute;inset:calc(-1 * var(--safe-top)) 0 100%;background:rgba(15,41,68,.78);backdrop-filter:blur(18px);pointer-events:none}
 [data-points-panel] .section-h h2,.points-location{font-size:18px;text-transform:uppercase}
 #earn-points{scroll-margin-top:calc(var(--safe-top) + 58px)}
 .points-location{margin:0 4px 10px;font-weight:600}
