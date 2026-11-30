@@ -197,6 +197,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   width:fit-content;margin:4px 0 0;padding:10px 12px;
   border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);
 }
+.newark-ad{display:block;width:calc(100% - 16px);height:auto;margin:0 8px;border-radius:8px}
 .newark-directory .section-h{margin:16px 0 14px}
 .newark-directory .section-h h2{font-size:23px}
 .directory-card{

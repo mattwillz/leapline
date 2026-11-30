@@ -59,6 +59,7 @@ function Venues(){
         <p>Newark, DE is the only available city.</p>
       </details>
     </header>
+    <img class="newark-ad" src="images/ad-placeholder.png" width="760" height="100" alt="Advertisement placeholder">
     <section class="newark-directory" aria-labelledby="events-heading">
       <div class="section-h"><h2 id="events-heading">Events</h2></div>
       <article class="card directory-card event-card">
