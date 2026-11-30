@@ -56,7 +56,7 @@ function Venues(){
         <summary><h1>Newark, DE</h1></summary>
         <p>Newark, DE is the only available city.</p>
       </details>
-      <button type="button" class="city-location" data-city-toggle aria-label="Show current city">➤</button>
+      <button type="button" class="city-location" data-city-toggle aria-label="Show current city"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 4 3.8 10.5a1 1 0 0 0 .1 1.9l6.1 1.7 1.7 6.1a1 1 0 0 0 1.9.1L20 4z"/></svg></button>
     </header>
     <img class="newark-ad" src="images/sun-cruiser-ad.webp" width="1058" height="145" alt="Sun Cruiser ad: 25% off merchandise with code GAMEDAYSC">
     <section class="newark-directory" aria-labelledby="events-heading">
