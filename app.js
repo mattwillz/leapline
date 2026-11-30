@@ -56,7 +56,13 @@ function Venues(){
       <h1>Newark, DE</h1>
       <p>Nightlife near the University of Delaware</p>
     </div>
-    <div class="section-h"><h2>Tonight near you</h2></div>
+    <div class="section-h"><h2>Events</h2></div>
+    <button class="card feature" data-route-link="drops">
+      <span class="artwork" aria-hidden="true">✦</span>
+      <span><strong>Upcoming drops</strong><small>Explore featured offers in Newark</small></span>
+      <span aria-hidden="true">›</span>
+    </button>
+    <div class="section-h"><h2>Venues</h2></div>
     ${VENUES.map(venueCard).join('')}`;
 }
 
@@ -65,6 +71,7 @@ function venueCard(v){
   return `
   <div class="card">
     <div class="cover" style="background:${v.gradient}">
+      <span class="artwork venue-art" aria-hidden="true">✷</span>
       <span class="tag">~${v.wait} wait</span>
       <h3>${v.name}</h3>
     </div>
@@ -81,9 +88,12 @@ function venueCard(v){
 function Passes(){
   const p = store.passes;
   if (!p.length){
-    return `<div class="section-h"><h2>My Passes</h2></div>
-      <div class="empty"><div class="big">◈</div>
-      <p>No passes yet.<br>Grab one from a venue and it'll show here.</p></div>`;
+    return `<section class="empty passes-empty">
+      <div class="ticket-stack" aria-hidden="true"><span>✦</span><span>↗</span><span>◇</span></div>
+      <h1>No passes yet</h1>
+      <p>Browse Newark venues to see available demo passes.</p>
+      <button class="btn" data-route-link="venues">Browse venues</button>
+    </section>`;
   }
   return `<div class="section-h"><h2>My Passes</h2></div>` + p.map(ticket).join('');
 }
@@ -91,7 +101,7 @@ function Passes(){
 function ticket(t){
   return `
   <div class="ticket">
-    <span class="status ${t.used ? 'used':'valid'}">${t.used ? 'USED':'VALID'}</span>
+    <span class="status ${t.used ? 'used':'valid'}">${t.used ? 'DEMO · USED':'DEMO ONLY'}</span>
     <h3>${t.label}</h3>
     <div class="sub">${t.venue} · ${t.date}</div>
     <div class="qr"><img alt="pass code" src="${qr(t.code)}"></div>
@@ -114,10 +124,11 @@ const REWARDS = [
 function Points(){
   return `
     <div class="hero" style="text-align:center">
-      <p style="margin-bottom:6px">Your balance</p>
+      <p style="margin-bottom:6px">Your demo balance</p>
       <h1 style="font-size:46px">${store.points}<span style="font-size:18px;color:var(--muted)"> pts</span></h1>
       <span class="pill">Earn at every venue</span>
     </div>
+    <div class="artwork rewards-art" aria-hidden="true">✧　✦　✧</div>
     <div class="section-h"><h2>Earn points</h2></div>
     ${EARN.map(e => `
       <div class="card"><div class="body" style="display:flex;align-items:center;gap:12px">
@@ -138,13 +149,14 @@ function Points(){
 function Drops(){
   const claimed = store.claimed;
   if (!DROPS.length) return `<div class="empty"><div class="big">▦</div><p>No drops right now.</p></div>`;
-  return `<div class="section-h"><h2>Drops</h2></div>
+  return `<header class="page-heading"><h1>Drops</h1></header>
     <p style="color:var(--muted);font-size:13px;margin:0 2px 8px">Limited releases — gone when the timer hits zero.</p>
     ${DROPS.map(d => {
       const got = claimed.includes(d.id);
       return `
       <div class="card">
-        <div class="cover" style="background:${d.gradient};height:96px">
+        <div class="cover" style="background:${d.gradient};height:150px">
+          <span class="drop-art" aria-hidden="true">✷</span>
           <span class="tag">${d.left} left</span>
           <h3>${d.title}</h3>
         </div>
@@ -167,10 +179,10 @@ function Account(){
     ["Privacy & terms",""],
   ];
   return `
-    <div class="section-h"><h2>Account</h2></div>
+    <header class="page-heading"><h1>Account</h1></header>
     <div class="card"><div class="body" style="display:flex;align-items:center;gap:14px">
       <div class="avatar" style="width:54px;height:54px;font-size:20px">YOU</div>
-      <div><b style="font-size:17px">Your name</b><div class="where">${store.points} points · ${store.passes.length} passes</div></div>
+      <div><b style="font-size:17px">Demo profile</b><div class="where">${store.points} points · ${store.passes.length} passes</div></div>
     </div></div>
     <div class="card"><div class="body" style="padding:0">
     ${rows.map(([t,s]) => `
@@ -184,6 +196,8 @@ function Account(){
 
 // ---------------- Interactions ----------------
 function wire(){
+  screen.querySelectorAll('[data-route-link]').forEach(button =>
+    button.addEventListener('click', () => setRoute(button.dataset.routeLink)));
   screen.querySelectorAll('[data-buy]').forEach(b =>
     b.addEventListener('click', () => { const [v,p]=b.dataset.buy.split(':'); openCheckout(v,p); }));
   screen.querySelectorAll('[data-more]').forEach(b =>

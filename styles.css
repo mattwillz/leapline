@@ -173,3 +173,37 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   background:#fff;color:#111;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;
   z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:fade .2s ease;
 }
+
+.page-heading{margin:18px 2px}
+.page-heading h1,.passes-empty h1{margin:0;font-size:32px;letter-spacing:-.035em}
+.artwork{
+  background:linear-gradient(140deg,#24649a,#192f53);display:grid;place-items:center;
+  color:#e1f2ff;border-radius:12px;
+}
+.feature{
+  display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:14px;
+  padding:12px;width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer;
+}
+.feature small{display:block;color:var(--muted);margin-top:4px}
+.feature .artwork,.venue-art{aspect-ratio:1;font-size:26px}
+.card .cover:has(.venue-art){height:auto;min-height:94px;align-items:center;gap:14px}
+.venue-art{width:60px;flex:none}
+.card .cover:has(.venue-art) h3{padding-right:65px}
+.passes-empty{min-height:60dvh;display:grid;align-content:center;justify-items:center;gap:14px}
+.passes-empty p{margin:0}
+.passes-empty .btn{margin-top:8px;padding-inline:30px}
+.ticket-stack{display:flex;padding-bottom:12px}
+.ticket-stack span{
+  display:grid;place-items:center;width:64px;height:42px;border-radius:8px;
+  color:#0c2035;background:#82caff;font-size:22px;transform:rotate(-12deg);
+}
+.ticket-stack span + span{margin-left:-8px}
+.ticket-stack span:nth-child(2){background:#f5c86a;transform:rotate(6deg)}
+.ticket-stack span:nth-child(3){background:#9baceb;transform:rotate(-5deg)}
+.rewards-art{min-height:132px;border:1px solid var(--line);font-size:35px}
+.drop-art{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:84px;color:#c7e7ff;opacity:.32;pointer-events:none;
+}
+.card .cover:has(.drop-art) h3{position:relative}
+.ticket .status.valid{background:#1b3a57;color:#d0eaff}
