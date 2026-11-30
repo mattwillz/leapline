@@ -186,7 +186,9 @@ function FeaturedDrop(){
 function Drops(){
   const claimed = store.claimed;
   if (!DROPS.length) return `<div class="empty"><div class="big">▦</div><p>No drops right now.</p></div>`;
-  return `<header class="drops-heading"><h1>Drops</h1><span>in Newark</span></header>
+  return `<header class="drops-heading"><h1><svg class="drops-logo" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2.5h6l-3.1 14h6.2l-1 4.1H10.1z"/><path d="M12.1 5H6.8L3 23h12l.5-2.4"/>
+        </svg>Drops</h1><span>in Newark</span></header>
     ${FeaturedDrop()}
     <div class="section-h"><h2>Demo offers</h2></div>
     ${DROPS.map(d => {

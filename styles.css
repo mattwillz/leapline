@@ -273,7 +273,9 @@ main h1,main h2,.sheet h3{font-weight:600}
 .points-faq h1{margin-top:0}
 .points-faq details+details{margin-top:12px}
 .drops-heading{display:flex;align-items:baseline;gap:9px;margin:6px 3px 18px}
-.drops-heading h1{margin:0;font-size:28px}
+.drops-heading h1{display:flex;align-items:center;gap:6px;margin:0;font-size:28px}
+.drops-logo{width:26px;height:26px;flex:none}
+.drops-logo path:first-child{fill:currentColor}
 .drops-heading span{color:var(--muted);font-style:italic}
 .featured-drop{border-radius:12px}
 .featured-poster{position:relative}
