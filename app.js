@@ -130,7 +130,7 @@ function Points(){
     </div>
     <div data-points-panel="overview">
       <div class="points-balance">
-        <span class="points-coin" aria-hidden="true"><svg viewBox="80 78 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg></span>
+        <span class="points-coin" aria-hidden="true"><svg viewBox="0 0 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg></span>
         <div><h1>${store.points.toLocaleString()}</h1><p>Demo points</p></div>
       </div>
       <section class="points-feature">
@@ -186,7 +186,7 @@ function FeaturedDrop(){
 function Drops(){
   const claimed = store.claimed;
   if (!DROPS.length) return `<div class="empty"><div class="big">▦</div><p>No drops right now.</p></div>`;
-  return `<header class="drops-heading"><h1><svg class="drops-logo" viewBox="80 78 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg>Drops</h1><span>in Newark</span></header>
+  return `<header class="drops-heading"><h1><svg class="drops-logo" viewBox="0 0 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg>Drops</h1><span>in Newark</span></header>
     ${FeaturedDrop()}
     <div class="section-h"><h2>Demo offers</h2></div>
     ${DROPS.map(d => {
