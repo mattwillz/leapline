@@ -53,14 +53,18 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 .ico-wrap svg{width:23px;height:23px;display:block}
 .tab.active{color:#fff}
-.tab.active .ico-wrap{background:#fff;color:#0a1c2f;transform:translateY(-1px)}
+.tab.active .ico-wrap svg > :first-child,
+.tab.active[data-route="account"] .ico-wrap svg > path{fill:currentColor}
+.tab.active[data-route="venues"] .ico-wrap svg > path,
+.tab.active[data-route="points"] .ico-wrap svg > path{fill:#0a1c2f;stroke:#0a1c2f}
+.tab.active[data-route="passes"] .ico-wrap svg > path:nth-child(2){stroke:#0a1c2f}
 .pts-badge{
   position:absolute;top:-3px;right:-2px;min-width:17px;height:17px;padding:0 4px;
   border-radius:999px;background:#23384d;color:inherit;
   font-size:10px;font-weight:800;display:grid;place-items:center;
   border:2px solid #0a1c2f;line-height:1;
 }
-.tab.active .pts-badge{background:#0a1c2f;color:#fff;border-color:#fff}
+.tab.active .pts-badge{background:#23384d;color:#fff}
 
 /* Hero */
 .hero{
