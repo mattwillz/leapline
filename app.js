@@ -157,7 +157,7 @@ function Points(){
     <div data-points-panel="overview">
       <div class="points-balance">
         <span class="points-coin" aria-hidden="true"><svg viewBox="0 0 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg></span>
-        <div><h1>${store.points.toLocaleString()}</h1><p>Demo points</p></div>
+        <h1 aria-label="Demo points balance: ${store.points.toLocaleString()}">${store.points.toLocaleString()}</h1>
       </div>
       <section class="points-feature">
         <video class="points-video" controls playsinline preload="metadata" aria-label="LineLeap Points reference video">
