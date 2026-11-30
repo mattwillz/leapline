@@ -59,7 +59,7 @@ function Venues(){
         <p>Newark, DE is the only available city.</p>
       </details>
     </header>
-    <img class="newark-ad" src="images/ad-placeholder.png" width="760" height="100" alt="Advertisement placeholder">
+    <img class="newark-ad" src="images/sun-cruiser-ad.webp" width="1058" height="145" alt="Sun Cruiser ad: 25% off merchandise with code GAMEDAYSC">
     <section class="newark-directory" aria-labelledby="events-heading">
       <div class="section-h"><h2 id="events-heading">Events</h2></div>
       <article class="card directory-card event-card">
@@ -67,7 +67,7 @@ function Venues(){
           <h3>Newark, DE: Hot Dog Hop Presented by Smirnoff Ice</h3>
           <time datetime="2027-02-27T22:00:00-05:00">Sat, Feb 27, 2027 at 10:00 PM EST</time>
         </div>
-        <span class="artwork directory-art event-art" aria-hidden="true">🌭</span>
+        <img class="directory-art directory-photo" src="images/hot-dog-hop.webp" alt="">
       </article>
     </section>
     <section class="newark-directory" aria-labelledby="venues-heading">
@@ -80,7 +80,7 @@ function venueCard(venue){
   const name = venue.directoryName || venue.name;
   return `
     <button class="card directory-card venue-card" data-more="${venue.id}" aria-label="View ${name}">
-      <img class="directory-art venue-photo" src="images/${venue.id}.webp" alt="">
+      <img class="directory-art directory-photo" src="images/${venue.id}.webp" alt="">
       <span><strong>${name}</strong><small>${venue.area}</small></span>
     </button>`;
 }

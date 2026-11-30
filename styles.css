@@ -218,8 +218,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   display:block;margin-top:6px;color:var(--muted);font-size:clamp(13px,3.9vw,17px);line-height:1.4;
 }
 .directory-art{aspect-ratio:1;border-radius:8px;font-size:clamp(18px,6vw,28px);font-weight:700}
-.venue-photo{display:block;width:100%;object-fit:cover}
-.event-art{background:linear-gradient(145deg,#9d342b,#501e38)}
+.directory-photo{display:block;width:100%;object-fit:cover}
 .venue-card:hover{border-color:var(--accent)}
 .passes-empty{min-height:60dvh;display:grid;align-content:center;justify-items:center;gap:14px}
 .passes-empty p{margin:0}
