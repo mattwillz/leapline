@@ -1,10 +1,10 @@
-# Velvet
+# LeapLine
 
 An original, installable nightlife web app (PWA) — line-skip passes, cover, and
 event tickets for local bars. Scoped as a demo to three Newark, DE venues near
 the University of Delaware. Hosted free on **GitHub Pages**.
 
-> **Velvet is its own brand.** It is not affiliated with any existing nightlife
+> **LeapLine is its own brand.** It is not affiliated with any existing nightlife
 > app and uses none of their names, logos, or UI. Rename it to whatever you want
 > in one place (see below).
 
@@ -15,7 +15,7 @@ the University of Delaware. Hosted free on **GitHub Pages**.
 | File | Purpose |
 |------|---------|
 | `index.html` | App shell (top bar, screens, tab bar) |
-| `styles.css` | All styling (dark "velvet" theme) |
+| `styles.css` | All styling (dark theme) |
 | `data.js` | **Edit this** — brand name, venues, passes, friends |
 | `app.js` | Screen rendering, buy flow, pass storage |
 | `manifest.webmanifest` | Makes it installable (name, icons, colors) |
@@ -31,7 +31,7 @@ Passes are stored on the device with `localStorage` for the prototype.
 Open `data.js` and change:
 
 ```js
-window.BRAND = { name: "Velvet", tagline: "Skip the rope." };
+window.BRAND = { name: "LeapLine", tagline: "Skip the rope." };
 ```
 
 Then swap the files in `icons/` for your own (keep the same filenames), and
@@ -41,7 +41,7 @@ update `name` / `short_name` in `manifest.webmanifest`.
 
 ## Deploy on GitHub Pages
 
-1. Create a new repo on GitHub, e.g. `velvet` (public).
+1. Create a new repo on GitHub, e.g. `leapline` (public).
 2. Upload every file here, keeping the folder structure (`icons/` stays a
    folder). You can drag-and-drop the whole set in the repo's **Add file →
    Upload files** screen.
@@ -49,7 +49,7 @@ update `name` / `short_name` in `manifest.webmanifest`.
 4. Under **Build and deployment → Source**, pick **Deploy from a branch**.
 5. Branch: `main`, folder: `/ (root)`. Save.
 6. Wait ~1 minute. Your site goes live at:
-   `https://<your-username>.github.io/velvet/`
+   `https://<your-username>.github.io/leapline/`
 
 That URL is your app.
 
@@ -61,7 +61,7 @@ That URL is your app.
    iOS install).
 2. Tap the **Share** button (square with the up arrow).
 3. Scroll down, tap **Add to Home Screen**.
-4. Tap **Add**. The Velvet icon appears on your home screen and launches
+4. Tap **Add**. The LeapLine icon appears on your home screen and launches
    full-screen with no Safari chrome — like a native app.
 
 > iOS only installs PWAs over **HTTPS**. GitHub Pages serves HTTPS by default,

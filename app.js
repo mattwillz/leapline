@@ -1,17 +1,28 @@
-// ---------------- Velvet app shell ----------------
+// ---------------- LeapLine app shell ----------------
 const screen = document.getElementById('screen');
 const sheetHost = document.getElementById('sheet-host');
 
 document.getElementById('brandTitle').textContent = BRAND.name;
 document.title = BRAND.name;
 
+// Preserve browser data saved by the previous release.
+for (const field of ['passes', 'points', 'claimed']) {
+  const previousKey = 'velvet_' + field;
+  const currentKey = 'leapline_' + field;
+  const previousValue = localStorage.getItem(previousKey);
+
+  if (previousValue !== null && localStorage.getItem(currentKey) === null) {
+    localStorage.setItem(currentKey, previousValue);
+  }
+}
+
 const store = {
-  get passes(){ return JSON.parse(localStorage.getItem('velvet_passes') || '[]'); },
-  set passes(v){ localStorage.setItem('velvet_passes', JSON.stringify(v)); },
-  get points(){ const p = localStorage.getItem('velvet_points'); return p === null ? 120 : +p; },
-  set points(v){ localStorage.setItem('velvet_points', Math.max(0, v)); refreshBadge(); },
-  get claimed(){ return JSON.parse(localStorage.getItem('velvet_claimed') || '[]'); },
-  set claimed(v){ localStorage.setItem('velvet_claimed', JSON.stringify(v)); },
+  get passes(){ return JSON.parse(localStorage.getItem('leapline_passes') || '[]'); },
+  set passes(v){ localStorage.setItem('leapline_passes', JSON.stringify(v)); },
+  get points(){ const p = localStorage.getItem('leapline_points'); return p === null ? 120 : +p; },
+  set points(v){ localStorage.setItem('leapline_points', Math.max(0, v)); refreshBadge(); },
+  get claimed(){ return JSON.parse(localStorage.getItem('leapline_claimed') || '[]'); },
+  set claimed(v){ localStorage.setItem('leapline_claimed', JSON.stringify(v)); },
 };
 
 let route = 'venues';
@@ -93,7 +104,7 @@ function ticket(t){
 const EARN = [
   { id:"checkin", label:"Check in at a venue", sub:"Once per venue, per night", pts:10, icon:"📍" },
   { id:"photo",   label:"Post a photo tonight", sub:"Tag the venue", pts:15, icon:"📸" },
-  { id:"invite",  label:"Invite a friend",      sub:"They install Velvet", pts:50, icon:"✦" },
+  { id:"invite",  label:"Invite a friend",      sub:"They install LeapLine", pts:50, icon:"✦" },
 ];
 const REWARDS = [
   { id:"r-skip", label:"Free LineSkip", sub:"Any venue, one night", cost:150 },
@@ -169,7 +180,7 @@ function Account(){
         <span style="margin-left:auto;color:var(--muted)">›</span>
       </div>`).join('')}
     </div></div>
-    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:18px">Velvet · prototype build</p>`;
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:18px">LeapLine · prototype build</p>`;
 }
 
 // ---------------- Interactions ----------------

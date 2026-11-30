@@ -1,7 +1,7 @@
-// ------- Velvet demo data -------
+// ------- LeapLine demo data -------
 // Edit BRAND to rename the whole app.
 window.BRAND = {
-  name: "Velvet",
+  name: "LeapLine",
   tagline: "Skip the rope.",
 };
 

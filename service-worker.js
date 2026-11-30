@@ -1,5 +1,5 @@
-// Velvet service worker — offline shell cache
-const CACHE = 'velvet-v1';
+// LeapLine service worker — offline shell cache
+const CACHE = 'leapline-v1';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png',
 ];
 
