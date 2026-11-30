@@ -1,0 +1,55 @@
+// ------- Velvet demo data -------
+// Edit BRAND to rename the whole app.
+window.BRAND = {
+  name: "Velvet",
+  tagline: "Skip the rope.",
+};
+
+// Demo venues (University of Delaware / Newark, DE).
+// These are placeholders for a prototype — a real launch needs a signed
+// partnership with each venue before any pass can be honored at the door.
+window.VENUES = [
+  {
+    id: "deer-park",
+    name: "Deer Park Tavern",
+    area: "Main St, Newark",
+    gradient: "linear-gradient(135deg,#3a2a1a,#5a3d22)",
+    tonight: "Live band · 10pm",
+    wait: "25 min",
+    passes: [
+      { id:"skip", label:"LineSkip", desc:"Walk past the line, all night", price:12 },
+      { id:"cover", label:"Cover", desc:"Prepaid entry", price:8 },
+    ],
+  },
+  {
+    id: "grotto",
+    name: "Grotto Pizza",
+    area: "Newark · Main St",
+    gradient: "linear-gradient(135deg,#2a1a2a,#4a2440)",
+    tonight: "Trivia night · 9pm",
+    wait: "10 min",
+    passes: [
+      { id:"skip", label:"LineSkip", desc:"Front of the line", price:10 },
+      { id:"table", label:"Reserved booth", desc:"Seats up to 6", price:40 },
+    ],
+  },
+  {
+    id: "klondike",
+    name: "Klondike Kate's",
+    area: "E Main St, Newark",
+    gradient: "linear-gradient(135deg,#1a2a33,#224a4a)",
+    tonight: "DJ set · 11pm",
+    wait: "40 min",
+    passes: [
+      { id:"skip", label:"LineSkip", desc:"Skip the wait", price:15 },
+      { id:"vip", label:"VIP entry", desc:"LineSkip + no cover", price:25 },
+    ],
+  },
+];
+
+window.FRIENDS = [
+  { name:"Maya R.", at:"Klondike Kate's", initials:"MR", live:true },
+  { name:"Jordan P.", at:"Deer Park Tavern", initials:"JP", live:true },
+  { name:"Sam L.", at:"heading out soon", initials:"SL", live:false },
+  { name:"Priya N.", at:"Grotto Pizza", initials:"PN", live:true },
+];

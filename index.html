@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<title>Velvet</title>
+<meta name="description" content="Skip the rope. Line-skip passes, cover, and tickets for your favorite bars." />
+
+<!-- PWA / installability -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b0b10" />
+
+<!-- iOS Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Velvet" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="icon-btn" id="backBtn" hidden aria-label="Back">‹</button>
+    <div class="brand" id="brandTitle">Velvet</div>
+    <button class="icon-btn" id="profileBtn" aria-label="Profile">◎</button>
+  </header>
+
+  <!-- Screens get injected here -->
+  <main id="screen"></main>
+
+  <!-- Bottom tab bar -->
+  <nav class="tabbar">
+    <button class="tab active" data-route="home"><span class="tab-ico">◇</span><span>Tonight</span></button>
+    <button class="tab" data-route="venues"><span class="tab-ico">☲</span><span>Venues</span></button>
+    <button class="tab" data-route="passes"><span class="tab-ico">◈</span><span>Passes</span></button>
+    <button class="tab" data-route="friends"><span class="tab-ico">◉</span><span>Friends</span></button>
+  </nav>
+</div>
+
+<!-- Sheet / modal host -->
+<div id="sheet-host"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').catch(console.warn);
+    });
+  }
+</script>
+</body>
+</html>
