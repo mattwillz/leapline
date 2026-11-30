@@ -261,11 +261,12 @@ main h1,main h2,.sheet h3{font-weight:600}
 .points-balance p,.account-profile p,.account-status p{margin:4px 0 0;color:var(--muted)}
 .points-coin{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0978d8}
 .points-feature{
-  aspect-ratio:1/1.05;padding:14px;display:grid;grid-template-rows:1fr auto;
+  overflow:hidden;
   border-radius:12px;background:linear-gradient(145deg,#133c5e,#091e38);
 }
-.media-placeholder{align-self:center;justify-self:center;color:var(--muted)}
-.points-feature h2{margin:0;font-size:clamp(20px,5.5vw,28px)}
+.points-video{display:block;width:100%;aspect-ratio:360/412;background:#091e38}
+.points-video-label{margin:12px 14px 4px;color:var(--muted);font-size:12px}
+.points-feature h2{margin:0;padding:0 14px 14px;font-size:clamp(20px,5.5vw,28px)}
 .points-action{display:block;margin:12px 0 22px;text-align:center;text-decoration:none;padding:15px;font-size:20px}
 .points-offers{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x proximity}
 .points-offer{scroll-snap-align:start}

@@ -160,7 +160,11 @@ function Points(){
         <div><h1>${store.points.toLocaleString()}</h1><p>Demo points</p></div>
       </div>
       <section class="points-feature">
-        <span class="media-placeholder">Video preview</span>
+        <video class="points-video" controls playsinline preload="metadata" aria-label="LineLeap Points reference video">
+          <source src="images/points-preview.mp4" type="video/mp4">
+          <a href="images/points-preview.mp4">Open the Points video</a>
+        </video>
+        <p class="points-video-label">LineLeap reference video</p>
         <h2>Play games. Earn points.</h2>
       </section>
       <a class="btn points-action" href="#earn-points">See demo offers <span aria-hidden="true">→</span></a>
