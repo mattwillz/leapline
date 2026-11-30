@@ -53,9 +53,8 @@ function render(){
 function Venues(){
   return `
     <div class="hero">
-      <h1>${BRAND.name}</h1>
-      <p>${BRAND.tagline} Tonight in Newark.</p>
-      <span class="pill">${VENUES.length} venues live now</span>
+      <h1>Newark, DE</h1>
+      <p>Nightlife near the University of Delaware</p>
     </div>
     <div class="section-h"><h2>Tonight near you</h2></div>
     ${VENUES.map(venueCard).join('')}`;

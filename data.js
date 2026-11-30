@@ -12,8 +12,8 @@ window.VENUES = [
   {
     id: "deer-park",
     name: "Deer Park Tavern",
-    area: "Main St, Newark",
-    gradient: "linear-gradient(135deg,#3a2a1a,#5a3d22)",
+    area: "108 W Main St, Newark",
+    gradient: "linear-gradient(135deg,#163953,#305978)",
     tonight: "Live band · 10pm",
     wait: "25 min",
     passes: [
@@ -24,8 +24,8 @@ window.VENUES = [
   {
     id: "grotto",
     name: "Grotto Pizza",
-    area: "Newark · Main St",
-    gradient: "linear-gradient(135deg,#2a1a2a,#4a2440)",
+    area: "45 E Main St, Newark",
+    gradient: "linear-gradient(135deg,#172c52,#344b7a)",
     tonight: "Trivia night · 9pm",
     wait: "10 min",
     passes: [
@@ -36,8 +36,8 @@ window.VENUES = [
   {
     id: "klondike",
     name: "Klondike Kate's",
-    area: "E Main St, Newark",
-    gradient: "linear-gradient(135deg,#1a2a33,#224a4a)",
+    area: "158 E Main St, Newark",
+    gradient: "linear-gradient(135deg,#123847,#25616c)",
     tonight: "DJ set · 11pm",
     wait: "40 min",
     passes: [
@@ -50,11 +50,11 @@ window.VENUES = [
 // Limited-time "Drops" — scarce passes/offers with a countdown.
 window.DROPS = [
   { id:"d1", title:"$5 LineSkip", venue:"Klondike Kate's", price:5, left:14, ends:"11:00pm",
-    gradient:"linear-gradient(135deg,#1a2a33,#224a4a)" },
+    gradient:"linear-gradient(135deg,#123847,#25616c)" },
   { id:"d2", title:"Free booth (early)", venue:"Grotto Pizza", price:0, left:3, ends:"10:00pm",
-    gradient:"linear-gradient(135deg,#2a1a2a,#4a2440)" },
+    gradient:"linear-gradient(135deg,#172c52,#344b7a)" },
   { id:"d3", title:"VIP 2-for-1", venue:"Deer Park Tavern", price:20, left:8, ends:"midnight",
-    gradient:"linear-gradient(135deg,#3a2a1a,#5a3d22)" },
+    gradient:"linear-gradient(135deg,#163953,#305978)" },
 ];
 
 window.FRIENDS = [
