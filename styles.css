@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .tab.active[data-route="passes"] .ico-wrap svg > path:nth-child(2){stroke:#0a1c2f}
 .tab[data-route="points"] .ico-wrap{
   display:flex;justify-content:center;align-items:center;gap:5px;
-  min-width:52px;width:auto;padding:0 6px;height:28px;border:1px solid #34485c;
+  min-width:52px;width:auto;padding:0 6px;border:1px solid #34485c;
 }
 .tab[data-route="points"] .ico-wrap svg{
   width:19px;height:19px;padding:4px;border-radius:50%;background:#075196;
