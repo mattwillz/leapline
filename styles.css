@@ -29,22 +29,8 @@ body{
 }
 #app{display:flex;flex-direction:column;min-height:100vh}
 
-/* Top bar */
-.topbar{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:calc(var(--safe-top) + 10px) 16px 10px;
-  background:linear-gradient(180deg,rgba(10,28,47,.98),rgba(10,28,47,.88));
-  backdrop-filter:blur(14px);
-}
-.brand{font-weight:800;font-size:22px;letter-spacing:.5px}
-.brand::first-letter{color:var(--accent)}
-.icon-btn{
-  background:var(--surface-2);border:1px solid var(--line);color:var(--text);
-  width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;
-}
 
-main{flex:1;padding:8px 16px calc(96px + var(--safe-bottom));max-width:620px;margin:0 auto;width:100%}
+main{flex:1;padding:calc(var(--safe-top) + 8px) 16px calc(96px + var(--safe-bottom));max-width:620px;margin:0 auto;width:100%}
 
 /* Tab bar */
 .tabbar{
@@ -186,8 +172,7 @@ main h1,main h2,.sheet h3{font-weight:600}
   background:linear-gradient(140deg,#24649a,#192f53);display:grid;place-items:center;
   color:#e1f2ff;border-radius:12px;
 }
-.topbar[hidden]{display:none}
-.newark-heading{margin:calc(var(--safe-top) + 12px) 4px 16px}
+.newark-heading{margin:12px 4px 16px}
 .newark-heading h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.015em}
 .city-picker summary{
   display:inline-flex;align-items:center;gap:12px;min-height:44px;

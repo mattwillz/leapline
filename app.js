@@ -2,7 +2,6 @@
 const screen = document.getElementById('screen');
 const sheetHost = document.getElementById('sheet-host');
 
-document.getElementById('brandTitle').textContent = BRAND.name;
 document.title = BRAND.name;
 
 // Preserve browser data saved by the previous release.
@@ -43,7 +42,6 @@ function refreshBadge(){
 
 // ---------------- Screens ----------------
 function render(){
-  document.getElementById("app-topbar").hidden = route === "venues";
   const views = { venues:Venues, passes:Passes, points:Points, drops:Drops, account:Account };
   screen.innerHTML = (views[route] || Venues)();
   wire();
