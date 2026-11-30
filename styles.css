@@ -51,9 +51,9 @@ main{flex:1;padding:8px 16px calc(96px + var(--safe-bottom));max-width:620px;mar
 .tab{
   background:none;border:none;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;gap:4px;
-  font-size:11px;font-weight:600;cursor:pointer;padding:2px 8px;flex:1;
+  font-family:inherit;font-size:11px;font-weight:400;cursor:pointer;padding:2px 8px;flex:1;
 }
-.tab-lbl{letter-spacing:.2px}
+.tab-lbl{letter-spacing:normal}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ico-wrap{
   position:relative;width:38px;height:34px;border-radius:999px;
@@ -182,7 +182,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 .topbar[hidden]{display:none}
 .newark-heading{margin:calc(var(--safe-top) + 12px) 4px 16px}
-.newark-heading h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.newark-heading h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.015em}
 .city-picker summary{
   display:inline-flex;align-items:center;gap:12px;min-height:44px;
   cursor:pointer;list-style:none;
@@ -199,7 +199,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 .newark-ad{display:block;width:calc(100% - 16px);height:auto;margin:0 8px;border-radius:8px}
 .newark-directory .section-h{margin:16px 0 14px}
-.newark-directory .section-h h2{font-size:23px}
+.newark-directory .section-h h2{font-size:23px;font-weight:600}
 .directory-card{
   --thumbnail:clamp(62px,24vw,104px);
   width:100%;display:grid;align-items:center;gap:clamp(12px,4vw,20px);
@@ -211,7 +211,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .venue-card{grid-template-columns:var(--thumbnail) minmax(0,1fr);font:inherit;cursor:pointer}
 .event-card{grid-template-columns:minmax(0,1fr) var(--thumbnail);padding-block:12px}
 .directory-card h3,.directory-card strong{
-  display:block;margin:0;font-size:clamp(16px,5vw,22px);line-height:1.36;font-weight:500;
+  display:block;margin:0;font-size:clamp(16px,5vw,22px);line-height:1.36;font-weight:400;
 }
 .directory-card h3{font-size:clamp(15px,4.5vw,20px);line-height:1.26}
 .directory-card time,.directory-card small{
