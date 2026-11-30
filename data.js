@@ -11,6 +11,7 @@ window.BRAND = {
 window.VENUES = [
   {
     id: "deer-park",
+    artworkLabel: "DP",
     name: "Deer Park Tavern",
     area: "108 W Main St, Newark",
     gradient: "linear-gradient(135deg,#163953,#305978)",
@@ -22,7 +23,22 @@ window.VENUES = [
     ],
   },
   {
+    id: "klondike",
+    artworkLabel: "KK",
+    name: "Klondike Kate's",
+    directoryName: "Klondike Kate's Restaurant &amp; Saloon",
+    area: "158 E Main St, Newark",
+    gradient: "linear-gradient(135deg,#123847,#25616c)",
+    tonight: "DJ set · 11pm",
+    wait: "40 min",
+    passes: [
+      { id:"skip", label:"LineSkip", desc:"Skip the wait", price:15 },
+      { id:"vip", label:"VIP entry", desc:"LineSkip + no cover", price:25 },
+    ],
+  },
+  {
     id: "grotto",
+    artworkLabel: "GP",
     name: "Grotto Pizza",
     area: "45 E Main St, Newark",
     gradient: "linear-gradient(135deg,#172c52,#344b7a)",
@@ -31,18 +47,6 @@ window.VENUES = [
     passes: [
       { id:"skip", label:"LineSkip", desc:"Front of the line", price:10 },
       { id:"table", label:"Reserved booth", desc:"Seats up to 6", price:40 },
-    ],
-  },
-  {
-    id: "klondike",
-    name: "Klondike Kate's",
-    area: "158 E Main St, Newark",
-    gradient: "linear-gradient(135deg,#123847,#25616c)",
-    tonight: "DJ set · 11pm",
-    wait: "40 min",
-    passes: [
-      { id:"skip", label:"LineSkip", desc:"Skip the wait", price:15 },
-      { id:"vip", label:"VIP entry", desc:"LineSkip + no cover", price:25 },
     ],
   },
 ];

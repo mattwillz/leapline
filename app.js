@@ -56,33 +56,29 @@ function Venues(){
       <h1>Newark, DE</h1>
       <p>Nightlife near the University of Delaware</p>
     </div>
-    <div class="section-h"><h2>Events</h2></div>
-    <button class="card feature" data-route-link="drops">
-      <span class="artwork" aria-hidden="true">✦</span>
-      <span><strong>Upcoming drops</strong><small>Explore featured offers in Newark</small></span>
-      <span aria-hidden="true">›</span>
-    </button>
-    <div class="section-h"><h2>Venues</h2></div>
-    ${VENUES.map(venueCard).join('')}`;
+    <section aria-labelledby="events-heading">
+      <div class="section-h"><h2 id="events-heading">Events</h2></div>
+      <article class="card directory-card event-card">
+        <div>
+          <h3>Newark, DE: Hot Dog Hop Presented by Smirnoff Ice</h3>
+          <time datetime="2027-02-27T22:00:00-05:00">Sat, Feb 27, 2027 at 10:00 PM EST</time>
+        </div>
+        <span class="artwork directory-art event-art" aria-hidden="true">🌭</span>
+      </article>
+    </section>
+    <section aria-labelledby="venues-heading">
+      <div class="section-h"><h2 id="venues-heading">Venues</h2></div>
+      ${VENUES.map(venueCard).join('')}
+    </section>`;
 }
 
-function venueCard(v){
-  const primary = v.passes[0];
+function venueCard(venue){
+  const name = venue.directoryName || venue.name;
   return `
-  <div class="card">
-    <div class="cover" style="background:${v.gradient}">
-      <span class="artwork venue-art" aria-hidden="true">✷</span>
-      <span class="tag">~${v.wait} wait</span>
-      <h3>${v.name}</h3>
-    </div>
-    <div class="body">
-      <div class="meta"><span>📍 ${v.area}</span><span>★ ${v.tonight}</span></div>
-      <div class="row">
-        <button class="btn" data-buy="${v.id}:${primary.id}">${primary.label} · $${primary.price}</button>
-        <button class="btn secondary" data-more="${v.id}">More</button>
-      </div>
-    </div>
-  </div>`;
+    <button class="card directory-card venue-card" data-more="${venue.id}" aria-label="View ${name}">
+      <span class="artwork directory-art" style="background:${venue.gradient}" aria-hidden="true">${venue.artworkLabel}</span>
+      <span><strong>${name}</strong><small>${venue.area}</small></span>
+    </button>`;
 }
 
 function Passes(){
@@ -198,8 +194,6 @@ function Account(){
 function wire(){
   screen.querySelectorAll('[data-route-link]').forEach(button =>
     button.addEventListener('click', () => setRoute(button.dataset.routeLink)));
-  screen.querySelectorAll('[data-buy]').forEach(b =>
-    b.addEventListener('click', () => { const [v,p]=b.dataset.buy.split(':'); openCheckout(v,p); }));
   screen.querySelectorAll('[data-more]').forEach(b =>
     b.addEventListener('click', () => openVenueSheet(b.dataset.more)));
   screen.querySelectorAll('[data-earn]').forEach(b =>
