@@ -87,11 +87,11 @@ function Passes(){
   const p = store.passes;
   if (!p.length){
     return `<section class="empty passes-empty">
-      <div class="ticket-stack" aria-hidden="true"><span>↗</span><span>★</span><span>♪</span><span>✦</span></div>
-      <h1>No passes yet!</h1>
+      <img class="passes-art" src="images/pass-illustration.webp" width="731" height="193" alt="">
+      <h1>You have no passes... yet!</h1>
       <button class="btn passes-browse" data-route-link="venues">
-        Browse venues
-        <span>Explore Newark demo passes</span>
+        Buy Another Pass
+        <span>Get to the fun, faster.</span>
       </button>
     </section>`;
   }
