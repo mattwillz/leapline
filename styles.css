@@ -300,3 +300,11 @@ main h1,main h2,.sheet h3{font-weight:600}
 .account-rows li{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:12px;padding:15px 8px;border-bottom:1px solid var(--line)}
 .account-rows small{display:block;color:var(--muted);margin-top:3px}
 .account-footer{text-align:center;font-size:12px}
+
+.icon-definitions{position:absolute;overflow:hidden;pointer-events:none}
+.drops-logo,.points-coin svg{fill:#fff}
+.points-coin svg{width:22px;height:22px}
+.tab[data-route="points"] .nav-ll{fill:#fff}
+.tab[data-route="points"]:not(.active) .nav-ll{opacity:.75}
+.tab[data-route="drops"] .nav-ll{fill:none;stroke:currentColor;stroke-width:18;stroke-linejoin:round}
+.tab[data-route="drops"].active .nav-ll{fill:currentColor;stroke:none}

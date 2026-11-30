@@ -20,6 +20,12 @@
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<svg class="icon-definitions" aria-hidden="true" width="0" height="0">
+  <symbol id="ll-mark" viewBox="80 78 352 356">
+    <path d="M148 137h95l-41 206h95l-16 79H91z"/>
+    <path d="M272 89h95l-41 206h95l-16 80h-95l10-48h-96z"/>
+  </symbol>
+</svg>
 <div id="app">
   <!-- Screens get injected here -->
   <main id="screen"></main>
@@ -46,9 +52,7 @@
 
     <button class="tab" data-route="points">
       <span class="ico-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2.5h6l-3.1 14h6.2l-1 4.1H10.1z"/><path d="M12.1 5H6.8L3 23h12l.5-2.4"/>
-        </svg>
+        <svg class="nav-ll" viewBox="80 78 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg>
         <span class="pts-badge" id="ptsBadge">0</span>
       </span>
       <span class="tab-lbl">Points</span>
@@ -56,9 +60,7 @@
 
     <button class="tab" data-route="drops">
       <span class="ico-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2.5h6l-3.1 14h6.2l-1 4.1H10.1z"/><path d="M12.1 5H6.8L3 23h12l.5-2.4"/>
-        </svg>
+        <svg class="nav-ll" viewBox="80 78 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg>
       </span>
       <span class="tab-lbl">Drops</span>
     </button>
