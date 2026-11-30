@@ -87,10 +87,12 @@ function Passes(){
   const p = store.passes;
   if (!p.length){
     return `<section class="empty passes-empty">
-      <div class="ticket-stack" aria-hidden="true"><span>✦</span><span>↗</span><span>◇</span></div>
-      <h1>No passes yet</h1>
-      <p>Browse Newark venues to see available demo passes.</p>
-      <button class="btn" data-route-link="venues">Browse venues</button>
+      <div class="ticket-stack" aria-hidden="true"><span>↗</span><span>★</span><span>♪</span><span>✦</span></div>
+      <h1>No passes yet!</h1>
+      <button class="btn passes-browse" data-route-link="venues">
+        Browse venues
+        <span>Explore Newark demo passes</span>
+      </button>
     </section>`;
   }
   return `<div class="section-h"><h2>My Passes</h2></div>` + p.map(ticket).join('');
