@@ -47,6 +47,16 @@ window.VENUES = [
   },
 ];
 
+// Limited-time "Drops" — scarce passes/offers with a countdown.
+window.DROPS = [
+  { id:"d1", title:"$5 LineSkip", venue:"Klondike Kate's", price:5, left:14, ends:"11:00pm",
+    gradient:"linear-gradient(135deg,#1a2a33,#224a4a)" },
+  { id:"d2", title:"Free booth (early)", venue:"Grotto Pizza", price:0, left:3, ends:"10:00pm",
+    gradient:"linear-gradient(135deg,#2a1a2a,#4a2440)" },
+  { id:"d3", title:"VIP 2-for-1", venue:"Deer Park Tavern", price:20, left:8, ends:"midnight",
+    gradient:"linear-gradient(135deg,#3a2a1a,#5a3d22)" },
+];
+
 window.FRIENDS = [
   { name:"Maya R.", at:"Klondike Kate's", initials:"MR", live:true },
   { name:"Jordan P.", at:"Deer Park Tavern", initials:"JP", live:true },

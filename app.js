@@ -1,7 +1,6 @@
 // ---------------- Velvet app shell ----------------
 const screen = document.getElementById('screen');
 const sheetHost = document.getElementById('sheet-host');
-const backBtn = document.getElementById('backBtn');
 
 document.getElementById('brandTitle').textContent = BRAND.name;
 document.title = BRAND.name;
@@ -9,9 +8,13 @@ document.title = BRAND.name;
 const store = {
   get passes(){ return JSON.parse(localStorage.getItem('velvet_passes') || '[]'); },
   set passes(v){ localStorage.setItem('velvet_passes', JSON.stringify(v)); },
+  get points(){ const p = localStorage.getItem('velvet_points'); return p === null ? 120 : +p; },
+  set points(v){ localStorage.setItem('velvet_points', Math.max(0, v)); refreshBadge(); },
+  get claimed(){ return JSON.parse(localStorage.getItem('velvet_claimed') || '[]'); },
+  set claimed(v){ localStorage.setItem('velvet_claimed', JSON.stringify(v)); },
 };
 
-let route = 'home';
+let route = 'venues';
 
 function setRoute(r){
   route = r;
@@ -22,18 +25,21 @@ function setRoute(r){
 document.querySelectorAll('.tab').forEach(t =>
   t.addEventListener('click', () => setRoute(t.dataset.route)));
 
+function refreshBadge(){
+  const b = document.getElementById('ptsBadge');
+  if (b) b.textContent = store.points;
+}
+
 // ---------------- Screens ----------------
 function render(){
-  if (route === 'home')    screen.innerHTML = Home();
-  if (route === 'venues')  screen.innerHTML = Venues();
-  if (route === 'passes')  screen.innerHTML = Passes();
-  if (route === 'friends') screen.innerHTML = Friends();
+  const views = { venues:Venues, passes:Passes, points:Points, drops:Drops, account:Account };
+  screen.innerHTML = (views[route] || Venues)();
   wire();
+  refreshBadge();
   window.scrollTo(0,0);
 }
 
-function Home(){
-  const cards = VENUES.map(venueCard).join('');
+function Venues(){
   return `
     <div class="hero">
       <h1>${BRAND.name}</h1>
@@ -41,12 +47,7 @@ function Home(){
       <span class="pill">${VENUES.length} venues live now</span>
     </div>
     <div class="section-h"><h2>Tonight near you</h2></div>
-    ${cards}`;
-}
-
-function Venues(){
-  return `<div class="section-h"><h2>All venues</h2></div>` +
-    VENUES.map(venueCard).join('');
+    ${VENUES.map(venueCard).join('')}`;
 }
 
 function venueCard(v){
@@ -70,10 +71,11 @@ function venueCard(v){
 function Passes(){
   const p = store.passes;
   if (!p.length){
-    return `<div class="empty"><div class="big">◈</div>
+    return `<div class="section-h"><h2>My Passes</h2></div>
+      <div class="empty"><div class="big">◈</div>
       <p>No passes yet.<br>Grab one from a venue and it'll show here.</p></div>`;
   }
-  return `<div class="section-h"><h2>Your passes</h2></div>` + p.map(ticket).join('');
+  return `<div class="section-h"><h2>My Passes</h2></div>` + p.map(ticket).join('');
 }
 
 function ticket(t){
@@ -87,30 +89,111 @@ function ticket(t){
   </div>`;
 }
 
-function Friends(){
-  return `<div class="section-h"><h2>Friends out tonight</h2></div>
-    <div class="card"><div class="body" style="padding:0">
-    ${FRIENDS.map(f => `
-      <div class="friend">
-        <div class="avatar">${f.initials}</div>
-        <div>
-          <div><b>${f.name}</b></div>
-          <div class="where">${f.live ? 'at ' : ''}${f.at}</div>
-        </div>
-        ${f.live ? '<span class="dot"></span>' : ''}
-      </div>`).join('')}
-    </div></div>`;
+// ---------------- Points ----------------
+const EARN = [
+  { id:"checkin", label:"Check in at a venue", sub:"Once per venue, per night", pts:10, icon:"📍" },
+  { id:"photo",   label:"Post a photo tonight", sub:"Tag the venue", pts:15, icon:"📸" },
+  { id:"invite",  label:"Invite a friend",      sub:"They install Velvet", pts:50, icon:"✦" },
+];
+const REWARDS = [
+  { id:"r-skip", label:"Free LineSkip", sub:"Any venue, one night", cost:150 },
+  { id:"r-cover",label:"Cover waived",  sub:"Up to $10",            cost:90  },
+  { id:"r-vip",  label:"VIP upgrade",   sub:"Front of line + no cover", cost:260 },
+];
+
+function Points(){
+  return `
+    <div class="hero" style="text-align:center">
+      <p style="margin-bottom:6px">Your balance</p>
+      <h1 style="font-size:46px">${store.points}<span style="font-size:18px;color:var(--muted)"> pts</span></h1>
+      <span class="pill">Earn at every venue</span>
+    </div>
+    <div class="section-h"><h2>Earn points</h2></div>
+    ${EARN.map(e => `
+      <div class="card"><div class="body" style="display:flex;align-items:center;gap:12px">
+        <div class="avatar">${e.icon}</div>
+        <div style="flex:1"><b>${e.label}</b><div class="where">${e.sub}</div></div>
+        <button class="btn" style="flex:0 0 auto;padding:10px 14px" data-earn="${e.id}:${e.pts}">+${e.pts}</button>
+      </div></div>`).join('')}
+    <div class="section-h"><h2>Redeem</h2></div>
+    ${REWARDS.map(r => `
+      <div class="card"><div class="body" style="display:flex;align-items:center;gap:12px">
+        <div style="flex:1"><b>${r.label}</b><div class="where">${r.sub}</div></div>
+        <button class="btn ${store.points < r.cost ? 'secondary':''}" style="flex:0 0 auto;padding:10px 14px"
+          data-redeem="${r.id}:${r.cost}" ${store.points < r.cost ? 'disabled':''}>${r.cost} pts</button>
+      </div></div>`).join('')}`;
 }
 
-// ---------------- Buy flow (checkout stub) ----------------
+// ---------------- Drops ----------------
+function Drops(){
+  const claimed = store.claimed;
+  if (!DROPS.length) return `<div class="empty"><div class="big">▦</div><p>No drops right now.</p></div>`;
+  return `<div class="section-h"><h2>Drops</h2></div>
+    <p style="color:var(--muted);font-size:13px;margin:0 2px 8px">Limited releases — gone when the timer hits zero.</p>
+    ${DROPS.map(d => {
+      const got = claimed.includes(d.id);
+      return `
+      <div class="card">
+        <div class="cover" style="background:${d.gradient};height:96px">
+          <span class="tag">${d.left} left</span>
+          <h3>${d.title}</h3>
+        </div>
+        <div class="body">
+          <div class="meta"><span>${d.venue}</span><span>⏳ ends ${d.ends}</span></div>
+          <button class="btn ${got ? 'secondary':''}" data-drop="${d.id}" ${got ? 'disabled':''}>
+            ${got ? 'Claimed ✓' : `Claim · $${d.price}`}</button>
+        </div>
+      </div>`;
+    }).join('')}`;
+}
+
+// ---------------- Account ----------------
+function Account(){
+  const rows = [
+    ["Payment methods","Add a card to check out faster"],
+    ["Notifications","Drops, friends, and venue alerts"],
+    ["Age verification","Required for 21+ venues"],
+    ["Help & support","FAQs and contact"],
+    ["Privacy & terms",""],
+  ];
+  return `
+    <div class="section-h"><h2>Account</h2></div>
+    <div class="card"><div class="body" style="display:flex;align-items:center;gap:14px">
+      <div class="avatar" style="width:54px;height:54px;font-size:20px">YOU</div>
+      <div><b style="font-size:17px">Your name</b><div class="where">${store.points} points · ${store.passes.length} passes</div></div>
+    </div></div>
+    <div class="card"><div class="body" style="padding:0">
+    ${rows.map(([t,s]) => `
+      <div class="friend" style="cursor:pointer">
+        <div><b>${t}</b>${s ? `<div class="where">${s}</div>`:''}</div>
+        <span style="margin-left:auto;color:var(--muted)">›</span>
+      </div>`).join('')}
+    </div></div>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:18px">Velvet · prototype build</p>`;
+}
+
+// ---------------- Interactions ----------------
 function wire(){
   screen.querySelectorAll('[data-buy]').forEach(b =>
-    b.addEventListener('click', () => {
-      const [vid, pid] = b.dataset.buy.split(':');
-      openCheckout(vid, pid);
-    }));
+    b.addEventListener('click', () => { const [v,p]=b.dataset.buy.split(':'); openCheckout(v,p); }));
   screen.querySelectorAll('[data-more]').forEach(b =>
     b.addEventListener('click', () => openVenueSheet(b.dataset.more)));
+  screen.querySelectorAll('[data-earn]').forEach(b =>
+    b.addEventListener('click', () => {
+      const pts = +b.dataset.earn.split(':')[1];
+      store.points = store.points + pts; toast(`+${pts} points ✓`); render();
+    }));
+  screen.querySelectorAll('[data-redeem]').forEach(b =>
+    b.addEventListener('click', () => {
+      const cost = +b.dataset.redeem.split(':')[1];
+      if (store.points < cost) return;
+      store.points = store.points - cost; toast('Reward redeemed ✓'); render();
+    }));
+  screen.querySelectorAll('[data-drop]').forEach(b =>
+    b.addEventListener('click', () => {
+      const d = DROPS.find(x => x.id === b.dataset.drop);
+      openCheckout(null, null, d);
+    }));
 }
 
 function openVenueSheet(vid){
@@ -125,23 +208,30 @@ function openVenueSheet(vid){
       </div>`).join('')}
   `);
   sheetHost.querySelectorAll('[data-pick]').forEach(o =>
-    o.addEventListener('click', () => {
-      const [a,b] = o.dataset.pick.split(':');
-      closeSheet(); openCheckout(a,b);
-    }));
+    o.addEventListener('click', () => { const [a,b]=o.dataset.pick.split(':'); closeSheet(); openCheckout(a,b); }));
 }
 
-function openCheckout(vid, pid){
-  const v = VENUES.find(x => x.id === vid);
-  const p = v.passes.find(x => x.id === pid);
-  const fee = +(p.price * 0.15).toFixed(2);
-  const total = (p.price + fee).toFixed(2);
+function openCheckout(vid, pid, drop){
+  let name, label, desc, price, onDone;
+  if (drop){
+    name = drop.venue; label = drop.title; desc = 'Limited drop'; price = drop.price;
+    onDone = () => {
+      issuePass({name:drop.venue}, {label:drop.title, price:drop.price});
+      store.claimed = [...store.claimed, drop.id];
+    };
+  } else {
+    const v = VENUES.find(x => x.id === vid);
+    const p = v.passes.find(x => x.id === pid);
+    name = v.name; label = p.label; desc = p.desc; price = p.price;
+    onDone = () => issuePass(v, p);
+  }
+  const fee = +(price * 0.15).toFixed(2);
+  const total = (price + fee).toFixed(2);
   sheet(`
-    <h3>${p.label}</h3>
-    <div class="sub" style="color:var(--muted);font-size:13px">${v.name} · ${p.desc}</div>
+    <h3>${label}</h3>
+    <div class="sub" style="color:var(--muted);font-size:13px">${name} · ${desc}</div>
     <div class="price">$${total}</div>
-    <div style="color:var(--muted);font-size:12px">$${p.price} pass + $${fee} service fee</div>
-
+    <div style="color:var(--muted);font-size:12px">$${price} + $${fee} service fee</div>
     <button class="btn" id="payBtn" style="margin-top:18px;width:100%">Pay $${total}</button>
     <p class="fine">
       Prototype build — this is where a real payment provider (Stripe, etc.) plugs in.
@@ -150,8 +240,7 @@ function openCheckout(vid, pid){
     </p>
   `);
   sheetHost.querySelector('#payBtn').addEventListener('click', () => {
-    issuePass(v, p); closeSheet(); setRoute('passes');
-    toast('Pass added ✓');
+    onDone(); closeSheet(); setRoute('passes'); toast('Pass added ✓');
   });
 }
 
@@ -160,16 +249,15 @@ function issuePass(v, p){
              + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
   const passes = store.passes;
   passes.unshift({
-    label: p.label, venue: v.name, price: p.price, used:false, code,
-    date: new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}),
+    label:p.label, venue:v.name, price:p.price, used:false, code,
+    date:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}),
   });
   store.passes = passes;
 }
 
 // ---------------- UI helpers ----------------
 function sheet(html){
-  sheetHost.innerHTML = `<div class="sheet-backdrop"><div class="sheet">
-    <div class="grip"></div>${html}</div></div>`;
+  sheetHost.innerHTML = `<div class="sheet-backdrop"><div class="sheet"><div class="grip"></div>${html}</div></div>`;
   sheetHost.querySelector('.sheet-backdrop')
     .addEventListener('click', e => { if (e.target.classList.contains('sheet-backdrop')) closeSheet(); });
 }
@@ -182,7 +270,6 @@ function toast(msg){
   setTimeout(() => t.remove(), 1600);
 }
 
-// Tiny deterministic QR-ish code image (placeholder visual, encodes nothing real).
 function qr(seed){
   const n = 21, cell = 6, pad = 9, size = n*cell + pad*2;
   let h = 0; for (const c of seed) h = (h*31 + c.charCodeAt(0)) >>> 0;
@@ -190,9 +277,7 @@ function qr(seed){
   let rects = '';
   for (let y=0;y<n;y++) for (let x=0;x<n;x++){
     const finder = (x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);
-    const on = finder
-      ? !((x===0||x===6||y===0||y===6) ? false : (x>=2&&x<=4&&y>=2&&y<=4) ? false : true)
-      : rnd() > .5;
+    const on = finder ? ((x===0||x===6||y===0||y===6)||(x>=2&&x<=4&&y>=2&&y<=4)) : rnd() > .5;
     if (on) rects += `<rect x="${pad+x*cell}" y="${pad+y*cell}" width="${cell}" height="${cell}"/>`;
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="100%" height="100%" fill="#fff"/><g fill="#111">${rects}</g></svg>`;
