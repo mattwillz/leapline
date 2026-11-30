@@ -52,11 +52,9 @@ function render(){
 
 function Venues(){
   return `
-    <div class="hero">
-      <h1>Newark, DE</h1>
-      <p>Nightlife near the University of Delaware</p>
-    </div>
-    <section aria-labelledby="events-heading">
+    <header class="newark-heading"><h1>Newark, DE</h1></header>
+    <div class="newark-banner"><strong>LeapLine</strong><span>Newark nightlife</span></div>
+    <section class="newark-directory" aria-labelledby="events-heading">
       <div class="section-h"><h2 id="events-heading">Events</h2></div>
       <article class="card directory-card event-card">
         <div>
@@ -66,7 +64,7 @@ function Venues(){
         <span class="artwork directory-art event-art" aria-hidden="true">🌭</span>
       </article>
     </section>
-    <section aria-labelledby="venues-heading">
+    <section class="newark-directory" aria-labelledby="venues-heading">
       <div class="section-h"><h2 id="venues-heading">Venues</h2></div>
       ${VENUES.map(venueCard).join('')}
     </section>`;
