@@ -43,6 +43,7 @@ function refreshBadge(){
 
 // ---------------- Screens ----------------
 function render(){
+  document.getElementById("app-topbar").hidden = route === "venues";
   const views = { venues:Venues, passes:Passes, points:Points, drops:Drops, account:Account };
   screen.innerHTML = (views[route] || Venues)();
   wire();
@@ -52,8 +53,12 @@ function render(){
 
 function Venues(){
   return `
-    <header class="newark-heading"><h1>Newark, DE</h1></header>
-    <div class="newark-banner"><strong>LeapLine</strong><span>Newark nightlife</span></div>
+    <header class="newark-heading">
+      <details class="city-picker">
+        <summary><h1>Newark, DE</h1></summary>
+        <p>Newark, DE is the only available city.</p>
+      </details>
+    </header>
     <section class="newark-directory" aria-labelledby="events-heading">
       <div class="section-h"><h2 id="events-heading">Events</h2></div>
       <article class="card directory-card event-card">

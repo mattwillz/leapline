@@ -180,14 +180,23 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   background:linear-gradient(140deg,#24649a,#192f53);display:grid;place-items:center;
   color:#e1f2ff;border-radius:12px;
 }
-.newark-heading{margin:12px 4px 16px}
+.topbar[hidden]{display:none}
+.newark-heading{margin:calc(var(--safe-top) + 12px) 4px 16px}
 .newark-heading h1{margin:0;font-size:24px;letter-spacing:-.02em}
-.newark-banner{
-  min-height:46px;margin:0 8px 16px;padding:6px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border-radius:8px;background:linear-gradient(110deg,#164675,#237394);color:#fff;
+.city-picker summary{
+  display:inline-flex;align-items:center;gap:12px;min-height:44px;
+  cursor:pointer;list-style:none;
 }
-.newark-banner span{font-size:13px}
+.city-picker summary::-webkit-details-marker{display:none}
+.city-picker summary::after{
+  content:"";width:8px;height:8px;border:solid currentColor;
+  border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);
+}
+.city-picker[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.city-picker p{
+  width:fit-content;margin:4px 0 0;padding:10px 12px;
+  border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);
+}
 .newark-directory .section-h{margin:16px 0 14px}
 .newark-directory .section-h h2{font-size:23px}
 .directory-card{
