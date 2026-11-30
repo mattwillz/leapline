@@ -14,7 +14,7 @@
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
   /* Offset dot layers with unequal tile sizes to break up the pattern. */
@@ -246,15 +246,18 @@ main h1,main h2,.sheet h3{font-weight:600}
 .city-location{display:grid;place-items:center;padding:0}
 .city-location svg{width:22px;height:22px}
 .points-switch{
-  display:flex;justify-content:center;gap:30px;border-bottom:1px solid rgba(175,197,218,.24);
+  position:sticky;top:var(--safe-top);z-index:10;
+  display:flex;justify-content:center;gap:32px;margin-inline:-16px;
+  border-bottom:1px solid rgba(175,197,218,.24);
+  background:rgba(15,41,68,.78);backdrop-filter:blur(18px);
 }
 .points-switch button{
   padding:10px 0 8px;color:var(--muted);font:inherit;text-transform:uppercase;
   border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;
 }
 .points-switch button[aria-pressed="true"]{color:var(--text);border-bottom-color:currentColor}
-.points-balance{display:flex;justify-content:center;align-items:center;gap:11px;padding:16px 0 20px}
-.points-balance h1{margin:0;font-size:48px;line-height:1}
+.points-balance{display:flex;justify-content:center;align-items:center;gap:10px;padding:13px 0 17px}
+.points-balance h1{margin:0;font-size:52px;line-height:1}
 .points-balance p,.account-profile p,.account-status p{margin:4px 0 0;color:var(--muted)}
 .points-coin{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0978d8}
 .points-feature{
@@ -263,11 +266,11 @@ main h1,main h2,.sheet h3{font-weight:600}
 }
 .media-placeholder{align-self:center;justify-self:center;color:var(--muted)}
 .points-feature h2{margin:0;font-size:clamp(20px,5.5vw,28px)}
-.points-action{display:block;margin:12px 0 22px;text-align:center;text-decoration:none;padding:14px}
+.points-action{display:block;margin:12px 0 22px;text-align:center;text-decoration:none;padding:15px;font-size:20px}
 .points-offers{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x proximity}
 .points-offer{scroll-snap-align:start}
-.offer-art{display:grid;place-items:center;aspect-ratio:2/1;background:#174c72;font-size:34px}
-.points-offer:nth-child(2) .offer-art{background:#493670}
+.offer-art{display:grid;place-items:center;aspect-ratio:2/1;background:linear-gradient(125deg,#a32d20,#de4930);font-size:34px;align-content:center;gap:6px}
+.points-offer:nth-child(2) .offer-art{background:linear-gradient(125deg,#6624ae,#8748bf)}
 .points-offer:nth-child(3) .offer-art{background:#255954}
 .points-offer h3,.reward-row h3{margin:0}
 .points-offer p,.points-faq p{color:var(--muted)}
@@ -312,3 +315,26 @@ main h1,main h2,.sheet h3{font-weight:600}
 .tab[data-route="points"]:not(.active) .nav-ll{opacity:.75}
 .tab[data-route="drops"] .nav-ll{fill:none;stroke:currentColor;stroke-width:18;stroke-linejoin:round}
 .tab[data-route="drops"].active .nav-ll{fill:currentColor;stroke:none}
+
+.points-switch::before{content:"";position:absolute;inset:calc(-1 * var(--safe-top)) 0 100%;background:rgba(15,41,68,.78);backdrop-filter:blur(18px);pointer-events:none}
+[data-points-panel] .section-h h2,.points-location{font-size:18px;text-transform:uppercase}
+#earn-points{scroll-margin-top:calc(var(--safe-top) + 58px)}
+.points-location{margin:0 4px 10px;font-weight:600}
+.offer-art small{font-size:13px;color:#fff}
+.points-offers{scrollbar-width:none}
+.points-venue{
+  display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:11px;
+  width:100%;padding:4px 10px 4px 4px;margin-bottom:10px;
+  text-align:left;color:var(--text);font:inherit;cursor:pointer;
+}
+.points-venue img{width:72px;height:72px;object-fit:cover;border-radius:6px}
+.points-venue strong,.points-activity h3{font-size:18px;font-weight:600}
+.points-venue > span{font-size:24px}
+.points-demo-rewards summary{padding:10px 4px;cursor:pointer;color:var(--accent)}
+.points-demo-rewards[open] summary{margin-bottom:10px}
+.points-sample-label{margin:0 4px 10px;color:var(--muted);font-size:13px}
+.points-activity{display:flex;gap:11px;align-items:center;padding:12px;margin-bottom:8px}
+.points-activity h3,.points-activity p{margin:0 0 4px}
+.points-activity p{color:var(--muted)}
+.activity-icon{display:grid;place-items:center;width:33px;height:24px;flex:none;border-radius:5px;background:#086db6}
+.points-earned{color:#42d1a4}

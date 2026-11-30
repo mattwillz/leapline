@@ -122,6 +122,32 @@ const REWARDS = [
   { id:"r-vip",  label:"VIP upgrade",   sub:"Front of line + no cover", cost:260 },
 ];
 
+function PointsVenueCards(){
+  return VENUES.map(venue => `
+    <button type="button" class="card points-venue" data-more="${venue.id}">
+      <img src="images/${venue.id}.webp" width="72" height="72" alt="">
+      <strong>${venue.directoryName || venue.name}</strong>
+      <span aria-hidden="true">›</span>
+    </button>`).join('');
+}
+
+function SamplePointsActivity(){
+  const entries = [
+    ['✦','Points Earned on Purchase',25],
+    ['✦','Points Spent',-5440],
+    ['🎯','Game Milestone Hit!',122],
+    ['🏆','New Game Bonus',5000],
+    ['🎯','Game Milestone Hit!',324]
+  ];
+  return entries.map(([icon,label,delta]) => `
+    <article class="card points-activity">
+      <span class="activity-icon" aria-hidden="true">${icon}</span>
+      <div><h3>${label}</h3><p>1 mo ago</p>
+        <strong class="${delta > 0 ? 'points-earned' : ''}">${delta > 0 ? '+' : ''}${delta.toLocaleString()}</strong>
+      </div>
+    </article>`).join('');
+}
+
 function Points(){
   return `
     <div class="points-switch" aria-label="Points information">
@@ -135,27 +161,35 @@ function Points(){
       </div>
       <section class="points-feature">
         <span class="media-placeholder">Video preview</span>
-        <h2>Explore how to earn demo points</h2>
+        <h2>Play games. Earn points.</h2>
       </section>
-      <a class="btn points-action" href="#earn-points">See ways to earn <span aria-hidden="true">↓</span></a>
-      <div class="section-h"><h2 id="earn-points">Earn more points</h2></div>
+      <a class="btn points-action" href="#earn-points">See demo offers <span aria-hidden="true">→</span></a>
+      <div class="section-h"><h2 id="earn-points">Earn more points 🤑</h2></div>
       <div class="points-offers">
         ${EARN.map(offer => `
           <article class="card points-offer">
-            <div class="offer-art" aria-hidden="true">${offer.icon}</div>
+            <div class="offer-art"><span aria-hidden="true">${offer.icon}</span><small>Demo offer</small></div>
             <div class="body">
               <h3>${offer.label}</h3><p>${offer.sub}</p>
               <button type="button" class="btn" data-earn="${offer.id}:${offer.pts}">+${offer.pts} demo points</button>
             </div>
           </article>`).join('')}
       </div>
-      <div class="section-h"><h2>Redeem</h2></div>
+      <div class="section-h"><h2>Use your points 🔥</h2></div>
+      <p class="points-location"><span aria-hidden="true">📍</span> Newark, DE</p>
+      ${PointsVenueCards()}
+      <details class="points-demo-rewards">
+        <summary>Explore demo rewards</summary>
       ${REWARDS.map(reward => `
         <div class="card"><div class="body reward-row">
           <div><h3>${reward.label}</h3><div class="where">${reward.sub}</div></div>
           <button type="button" class="btn secondary" data-redeem="${reward.id}:${reward.cost}"
             ${store.points < reward.cost ? 'disabled' : ''}>${reward.cost} pts</button>
         </div></div>`).join('')}
+      </details>
+      <div class="section-h"><h2>Your recent activity 🚀</h2></div>
+      <p class="points-sample-label">Sample activity</p>
+      ${SamplePointsActivity()}
     </div>
     <section class="card points-faq" data-points-panel="faq" hidden>
       <h1>Points FAQ</h1>
