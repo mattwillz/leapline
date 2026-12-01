@@ -171,8 +171,8 @@ function Points(){
           <h2>Play games. Earn points.<br>Get <em>FREE</em> LineSkips &amp; Cover.</h2>
         </div>
       </section>
-      <p class="points-video-label">LineLeap reference video</p>
-      <a class="btn points-action" href="#earn-points">See demo offers <span aria-hidden="true">→</span></a>
+      <a class="btn points-action" href="#earn-points">Play Now
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       <div class="section-h"><h2 id="earn-points">Earn more points 🤑</h2></div>
       <div class="points-offers">
         ${EARN.map(offer => `
