@@ -132,16 +132,17 @@ function PointsVenueCards(){
 }
 
 function SamplePointsActivity(){
+  const mark = '<svg viewBox="0 0 352 356"><use href="#ll-mark"/></svg>';
   const entries = [
-    ['✦','Points Earned on Purchase',25],
-    ['✦','Points Spent',-5440],
-    ['🎯','Game Milestone Hit!',122],
-    ['🏆','New Game Bonus',5000],
-    ['🎯','Game Milestone Hit!',324]
+    ['blue',mark,'Points Earned on Purchase',25],
+    ['silver',mark,'Points Spent',-5440],
+    ['blue','🎯','Game Milestone Hit!',122],
+    ['gold','🏆','New Game Bonus',5000],
+    ['blue','🎯','Game Milestone Hit!',324]
   ];
-  return entries.map(([icon,label,delta]) => `
+  return entries.map(([tone,icon,label,delta]) => `
     <article class="card points-activity">
-      <span class="activity-icon" aria-hidden="true">${icon}</span>
+      <span class="activity-icon activity-icon--${tone}" aria-hidden="true">${icon}</span>
       <div><h3>${label}</h3><p>1 mo ago</p>
         <strong class="${delta > 0 ? 'points-earned' : ''}">${delta > 0 ? '+' : ''}${delta.toLocaleString()}</strong>
       </div>

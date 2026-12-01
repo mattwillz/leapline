@@ -356,7 +356,14 @@ main h1,main h2,.sheet h3{font-weight:600}
 .points-activity{display:flex;gap:11px;align-items:center;padding:12px;margin-bottom:8px}
 .points-activity h3,.points-activity p{margin:0 0 4px}
 .points-activity p{color:var(--muted)}
-.activity-icon{display:grid;place-items:center;width:33px;height:24px;flex:none;border-radius:5px;background:#086db6}
+.activity-icon{
+  display:grid;place-items:center;width:33px;height:23px;flex:none;
+  border-radius:5px;font-size:13px;box-shadow:0 2px 5px rgba(0,0,0,.35);
+}
+.activity-icon svg{width:15px;height:15px;fill:#fff}
+.activity-icon--blue{background:linear-gradient(135deg,#0799ff,#075da4)}
+.activity-icon--silver{background:linear-gradient(135deg,#70787f 25%,#9ea6ac 68%,#dae6ef)}
+.activity-icon--gold{background:linear-gradient(135deg,#fff2a0,#ffd053)}
 .points-earned{color:#42d1a4}
 
 .partner-offer{display:flex;flex-direction:column}
