@@ -250,6 +250,11 @@ main h1,main h2,.sheet h3{font-weight:600}
   display:flex;justify-content:center;gap:32px;margin-inline:-16px;
   border-bottom:1px solid rgba(175,197,218,.24);
 }
+.points-switch::before{
+  content:"";position:absolute;inset:calc(-1 * var(--safe-top)) 0 0;z-index:-1;
+  background:rgba(10,28,47,.14);-webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);pointer-events:none;
+}
 .points-switch button{
   padding:10px 0 8px;color:var(--muted);font:inherit;text-transform:uppercase;
   border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;
