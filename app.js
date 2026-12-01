@@ -148,6 +148,52 @@ function SamplePointsActivity(){
     </article>`).join('');
 }
 
+const POINTS_OFFERS = [
+  [
+    "doordash",
+    "DoorDash",
+    "Earn % 6,000 when you sign up for 1 year of FREE DashPass",
+    "+6000"
+  ],
+  [
+    "lyft",
+    "Lyft",
+    "Earn % 250 for every ride with Lyft!",
+    "+250",
+    "per ride"
+  ],
+  [
+    "sofi-student",
+    "SoFi",
+    "Earn % 65,000: Open a SoFi Student Account",
+    "+65,000"
+  ],
+  [
+    "sofi-crypto",
+    "SoFi Crypto",
+    "Earn % 22,500: Trade with SoFi Crypto",
+    "+22,500"
+  ],
+  [
+    "uber-eats",
+    "Uber Eats",
+    "Download the app and place your first order, earn % 8,000",
+    "+8,000"
+  ]
+];
+
+function PointsOfferCards(){
+  const coin = '<svg class="offer-coin" viewBox="0 0 352 356" aria-hidden="true" focusable="false"><use href="#ll-mark"/></svg>';
+  return POINTS_OFFERS.map(([id,brand,copy,value,suffix]) => `
+    <article class="card points-offer partner-offer">
+      <img class="partner-art" src="images/offer-${id}.webp" alt="${brand}">
+      <div class="body">
+        <p>${copy.replace('%',coin)}</p>
+        <div class="partner-value">${value} ${coin}${suffix ? ` <span>${suffix}</span>` : ''}</div>
+      </div>
+    </article>`).join('');
+}
+
 function Points(){
   return `
     <div class="points-switch" aria-label="Points information">
@@ -174,7 +220,11 @@ function Points(){
       <a class="btn points-action" href="#earn-points">Play Now
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       <div class="section-h"><h2 id="earn-points">Earn more points 🤑</h2></div>
-      <div class="points-offers">
+      <p class="points-sample-label">Sample partner offers · preview only</p>
+      <div class="points-offers">${PointsOfferCards()}</div>
+      <details class="points-demo-rewards">
+        <summary>Try demo earning</summary>
+        <div class="points-offers">
         ${EARN.map(offer => `
           <article class="card points-offer">
             <div class="offer-art"><span aria-hidden="true">${offer.icon}</span><small>Demo offer</small></div>
@@ -184,6 +234,7 @@ function Points(){
             </div>
           </article>`).join('')}
       </div>
+      </details>
       <div class="section-h"><h2>Use your points 🔥</h2></div>
       <p class="points-location"><span aria-hidden="true">📍</span> Newark, DE</p>
       ${PointsVenueCards()}
