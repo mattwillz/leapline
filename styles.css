@@ -338,7 +338,8 @@ main h1,main h2,.sheet h3{font-weight:600}
 
 [data-points-panel] .section-h h2,.points-location{font-size:18px;text-transform:uppercase}
 #earn-points{scroll-margin-top:calc(var(--safe-top) + 58px)}
-.points-location{margin:0 4px 10px;font-weight:600}
+.points-location{display:flex;align-items:center;gap:4px;margin:0 4px 10px;font-weight:600}
+.points-pin{width:18px;height:18px;flex:none}
 .offer-art small{font-size:13px;color:#fff}
 .points-offers{scrollbar-width:none}
 .points-venue{

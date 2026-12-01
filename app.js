@@ -236,7 +236,7 @@ function Points(){
       </div>
       </details>
       <div class="section-h"><h2>Use your points 🔥</h2></div>
-      <p class="points-location"><span aria-hidden="true">📍</span> Newark, DE</p>
+      <p class="points-location"><svg class="points-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 1.5a7 7 0 0 0-7 7c0 4.5 7 14 7 14s7-9.5 7-14a7 7 0 0 0-7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg> Newark, DE</p>
       ${PointsVenueCards()}
       <details class="points-demo-rewards">
         <summary>Explore demo rewards</summary>
