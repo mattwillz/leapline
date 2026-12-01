@@ -160,13 +160,18 @@ function Points(){
         <h1 aria-label="Demo points balance: ${store.points.toLocaleString()}">${store.points.toLocaleString()}</h1>
       </div>
       <section class="points-feature">
-        <video class="points-video" controls playsinline preload="metadata" aria-label="LineLeap Points reference video">
+        <video class="points-video" autoplay muted playsinline preload="metadata" aria-label="LineLeap Points reference video">
           <source src="images/points-preview.mp4" type="video/mp4">
-          <a href="images/points-preview.mp4">Open the Points video</a>
         </video>
-        <p class="points-video-label">LineLeap reference video</p>
-        <h2>Play games. Earn points.</h2>
+        <div class="points-video-overlay">
+          <div class="points-video-controls">
+            <button type="button" data-video-play aria-label="Play video"><svg data-video-icon="play" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 12 7-12 7z"/></svg><svg data-video-icon="pause" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></button>
+            <button type="button" data-video-mute aria-label="Unmute video"><svg data-video-icon="muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></svg><svg data-video-icon="sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></svg></button>
+          </div>
+          <h2>Play games. Earn points.<br>Get <em>FREE</em> LineSkips &amp; Cover.</h2>
+        </div>
       </section>
+      <p class="points-video-label">LineLeap reference video</p>
       <a class="btn points-action" href="#earn-points">See demo offers <span aria-hidden="true">→</span></a>
       <div class="section-h"><h2 id="earn-points">Earn more points 🤑</h2></div>
       <div class="points-offers">
@@ -277,10 +282,33 @@ function Account(){
     <p class="account-footer">LeapLine · prototype build</p>`;
 }
 
+function wirePointsVideo(){
+  const video = screen.querySelector('.points-video');
+  if (!video) return;
+  const playback = screen.querySelector('[data-video-play]');
+  const audio = screen.querySelector('[data-video-mute]');
+  const sync = () => {
+    const playing = !video.paused && !video.ended;
+    playback.dataset.playing = String(playing);
+    playback.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+    audio.dataset.muted = String(video.muted);
+    audio.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+  };
+  playback.addEventListener('click', () => {
+    if (video.paused || video.ended) video.play().catch(() => toast('Video could not play'));
+    else video.pause();
+  });
+  audio.addEventListener('click', () => { video.muted = !video.muted; sync(); });
+  for (const event of ['play','pause','ended','volumechange']) video.addEventListener(event, sync);
+  sync();
+}
+
 function wireOverview(){
+  wirePointsVideo();
   screen.querySelectorAll('[data-points-view]').forEach(button =>
     button.addEventListener('click', () => {
       const panel = button.dataset.pointsView;
+      if (panel === 'faq') screen.querySelector('.points-video')?.pause();
       screen.querySelectorAll('[data-points-view]').forEach(option =>
         option.setAttribute('aria-pressed', String(option === button)));
       screen.querySelectorAll('[data-points-panel]').forEach(section =>
