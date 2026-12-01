@@ -153,7 +153,7 @@ const POINTS_OFFERS = [
     "doordash",
     "DoorDash",
     "Earn % 6,000 when you sign up for 1 year of FREE DashPass",
-    "+6000"
+    "+6,000"
   ],
   [
     "lyft",
