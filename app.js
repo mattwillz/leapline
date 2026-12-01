@@ -111,16 +111,6 @@ function ticket(t){
 }
 
 // ---------------- Points ----------------
-const EARN = [
-  { id:"checkin", label:"Check in at a venue", sub:"Once per venue, per night", pts:10, icon:"📍" },
-  { id:"photo",   label:"Post a photo tonight", sub:"Tag the venue", pts:15, icon:"📸" },
-  { id:"invite",  label:"Invite a friend",      sub:"They install LeapLine", pts:50, icon:"✦" },
-];
-const REWARDS = [
-  { id:"r-skip", label:"Free LineSkip", sub:"Any venue, one night", cost:150 },
-  { id:"r-cover",label:"Cover waived",  sub:"Up to $10",            cost:90  },
-  { id:"r-vip",  label:"VIP upgrade",   sub:"Front of line + no cover", cost:260 },
-];
 
 function PointsVenueCards(){
   return VENUES.map(venue => `
@@ -221,41 +211,18 @@ function Points(){
       <a class="btn points-action" href="#earn-points">Play Now
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       <div class="section-h"><h2 id="earn-points">Earn more points 🤑</h2></div>
-      <p class="points-sample-label">Sample partner offers · preview only</p>
+      <p class="points-sample-label">Offers and activity are illustrative.</p>
       <div class="points-offers">${PointsOfferCards()}</div>
-      <details class="points-demo-rewards">
-        <summary>Try demo earning</summary>
-        <div class="points-offers">
-        ${EARN.map(offer => `
-          <article class="card points-offer">
-            <div class="offer-art"><span aria-hidden="true">${offer.icon}</span><small>Demo offer</small></div>
-            <div class="body">
-              <h3>${offer.label}</h3><p>${offer.sub}</p>
-              <button type="button" class="btn" data-earn="${offer.id}:${offer.pts}">+${offer.pts} demo points</button>
-            </div>
-          </article>`).join('')}
-      </div>
-      </details>
       <div class="section-h"><h2>Use your points 🔥</h2></div>
       <p class="points-location"><svg class="points-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M12 1.5a7 7 0 0 0-7 7c0 4.5 7 14 7 14s7-9.5 7-14a7 7 0 0 0-7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg> Newark, DE</p>
       ${PointsVenueCards()}
-      <details class="points-demo-rewards">
-        <summary>Explore demo rewards</summary>
-      ${REWARDS.map(reward => `
-        <div class="card"><div class="body reward-row">
-          <div><h3>${reward.label}</h3><div class="where">${reward.sub}</div></div>
-          <button type="button" class="btn secondary" data-redeem="${reward.id}:${reward.cost}"
-            ${store.points < reward.cost ? 'disabled' : ''}>${reward.cost} pts</button>
-        </div></div>`).join('')}
-      </details>
       <div class="section-h"><h2>Your recent activity 🚀</h2></div>
-      <p class="points-sample-label">Sample activity</p>
       ${SamplePointsActivity()}
     </div>
     <section class="card points-faq" data-points-panel="faq" hidden>
       <h1>Points FAQ</h1>
-      <details><summary>How do I earn points?</summary><p>Use the earn buttons to try out the demo balance.</p></details>
-      <details><summary>Where can I use points?</summary><p>Demo rewards can be explored on the Points screen.</p></details>
+      <details><summary>How do I earn points?</summary><p>The offers shown here illustrate how points might be earned.</p></details>
+      <details><summary>Where can I use points?</summary><p>Browse the venue cards to explore places where points could be used.</p></details>
     </section>`;
 }
 
@@ -389,17 +356,6 @@ function wire(){
     button.addEventListener('click', () => setRoute(button.dataset.routeLink)));
   screen.querySelectorAll('[data-more]').forEach(b =>
     b.addEventListener('click', () => openVenueSheet(b.dataset.more)));
-  screen.querySelectorAll('[data-earn]').forEach(b =>
-    b.addEventListener('click', () => {
-      const pts = +b.dataset.earn.split(':')[1];
-      store.points = store.points + pts; toast(`+${pts} points ✓`); render();
-    }));
-  screen.querySelectorAll('[data-redeem]').forEach(b =>
-    b.addEventListener('click', () => {
-      const cost = +b.dataset.redeem.split(':')[1];
-      if (store.points < cost) return;
-      store.points = store.points - cost; toast('Reward redeemed ✓'); render();
-    }));
   screen.querySelectorAll('[data-drop]').forEach(b =>
     b.addEventListener('click', () => {
       const d = DROPS.find(x => x.id === b.dataset.drop);

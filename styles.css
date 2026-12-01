@@ -289,13 +289,7 @@ main h1,main h2,.sheet h3{font-weight:600}
 @media (prefers-reduced-motion:reduce){.points-action{animation:none}}
 .points-offers{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x proximity}
 .points-offer{scroll-snap-align:start}
-.offer-art{display:grid;place-items:center;aspect-ratio:2/1;background:linear-gradient(125deg,#a32d20,#de4930);font-size:34px;align-content:center;gap:6px}
-.points-offer:nth-child(2) .offer-art{background:linear-gradient(125deg,#6624ae,#8748bf)}
-.points-offer:nth-child(3) .offer-art{background:#255954}
-.points-offer h3,.reward-row h3{margin:0}
 .points-offer p,.points-faq p{color:var(--muted)}
-.reward-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.reward-row .btn{flex:none}
 .points-faq{margin-top:14px;padding:16px}
 .points-faq h1{margin-top:0}
 .points-faq details+details{margin-top:12px}
@@ -340,7 +334,6 @@ main h1,main h2,.sheet h3{font-weight:600}
 #earn-points{scroll-margin-top:calc(var(--safe-top) + 58px)}
 .points-location{display:flex;align-items:center;gap:4px;margin:0 4px 10px;font-weight:600}
 .points-pin{width:18px;height:18px;flex:none}
-.offer-art small{font-size:13px;color:#fff}
 .points-offers{scrollbar-width:none}
 .points-venue{
   display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:11px;
@@ -350,8 +343,6 @@ main h1,main h2,.sheet h3{font-weight:600}
 .points-venue img{width:72px;height:72px;object-fit:cover;border-radius:6px}
 .points-venue strong,.points-activity h3{font-size:18px;font-weight:600}
 .points-venue > span{font-size:24px}
-.points-demo-rewards summary{padding:10px 4px;cursor:pointer;color:var(--accent)}
-.points-demo-rewards[open] summary{margin-bottom:10px}
 .points-sample-label{margin:0 4px 10px;color:var(--muted);font-size:13px}
 .points-activity{display:flex;gap:11px;align-items:center;padding:12px;margin-bottom:8px}
 .points-activity h3,.points-activity p{margin:0 0 4px}
